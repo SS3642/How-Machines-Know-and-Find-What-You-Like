@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 0: Your Python Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Same visual family as Week 1: cinema red band, popcorn yellow accent, Archivo + Source Sans 3 + JetBrains Mono */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140d0e);--ink:light-dark(#17120f,#f4ecea);--mute:light-dark(#5d5452,#b9aeac);--red:#c8102e;--redbg:light-dark(#c8102e,#5a0715);--pop:#ffcf3a;--panel:light-dark(#fbf3f1,#211617);--line:light-dark(#e6d9d6,#3a2a2b);--blue:light-dark(#1f4fd8,#7ea0ff);--green:light-dark(#0f8a4b,#5fd498);--bad:light-dark(#b3261e,#ff8a80);--code:light-dark(#1b1416,#0b0708)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:800;margin-bottom:12px}
+h3{font-size:20px;font-weight:800;margin:30px 0 8px}
+code{font:15px "JetBrains Mono",monospace;background:var(--panel);padding:1px 5px;border-radius:4px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.hero{background:var(--redbg);color:#fff}
+.hero .wrap{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{max-width:34em;color:#ffe9ec}
+.hero code{background:#0003;color:#fff}
+.tag{display:inline-block;background:var(--pop);color:#17120f;font-weight:600;padding:2px 10px;border-radius:4px;margin-bottom:14px;font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:auto;padding:8px max(5vw,16px);overflow-x:auto}
+nav button{flex:none;font:600 15px "Source Sans 3",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+main{max-width:1240px;margin:auto}
+section[role=tabpanel]{display:none}
+section[role=tabpanel].on{display:block}
+.cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:start}
+.read{max-width:46em}
+.note{background:var(--panel);border-left:4px solid var(--pop);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.cpp{background:var(--panel);border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.cpp b:first-child{color:var(--blue)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td code,th code{font-size:14px}
+pre{background:var(--code);color:#f4ecea;border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.55 "JetBrains Mono",monospace;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin:14px 0}
+.card{background:var(--panel);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+.sample{font-size:14px;color:var(--mute)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.btn{font:600 15px "Source Sans 3",sans-serif;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* run cells */
+.run{border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden;background:var(--code)}
+.run .bar{display:flex;gap:8px;align-items:center;padding:8px 10px;background:light-dark(#2a2022,#1a1112);flex-wrap:wrap}
+.run .bar .lbl{color:#ffcf3a;font:600 13px "JetBrains Mono",monospace;margin-right:auto}
+.run .bar .btn{min-height:34px;padding:5px 12px;font-size:14px;background:#ffffff14;color:#fff;border-color:#ffffff30}
+.run .bar .btn.main{background:var(--pop);color:#17120f;border-color:var(--pop)}
+.run textarea{display:block;width:100%;border:0;resize:vertical;background:var(--code);color:#f4ecea;font:14px/1.55 "JetBrains Mono",monospace;padding:12px 16px;tab-size:4;white-space:pre;overflow-x:auto}
+.run .out{display:none;border-top:1px dashed #ffffff30;padding:10px 16px;font:14px/1.5 "JetBrains Mono",monospace;color:#d6f5e3;white-space:pre-wrap;background:#0b0708}
+.run .out.show{display:block}
+.run .out .res{color:#ffcf3a}
+.run .out .err{color:#ff9e9e}
+.run .out .hint{color:#ffe9a8;font-family:"Source Sans 3",sans-serif;font-size:15px;display:block;margin-top:6px}
+.run .out img{max-width:100%;background:#fff;border-radius:6px;margin-top:8px;display:block}
+.run .out .sys{color:#b9aeac}
+
+/* predict cards */
+.pqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(19em,1fr));gap:14px;margin:14px 0}
+.pq{background:var(--panel);border-radius:12px;padding:14px 16px;border:2px solid transparent}
+.pq.right{border-color:var(--green)}
+.pq.wrong{border-color:var(--bad)}
+.pq .q{font-weight:600;font-size:15px;color:var(--mute);margin-bottom:4px}
+.pq pre{margin:6px 0 10px}
+.pq .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pq .opts button{font:14px "JetBrains Mono",monospace;text-align:left;white-space:pre-wrap;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px 10px;min-height:42px;cursor:pointer}
+.pq .opts button.ok{background:color-mix(in srgb,var(--green) 22%,var(--bg));border-color:var(--green)}
+.pq .opts button.no{background:color-mix(in srgb,var(--bad) 18%,var(--bg));border-color:var(--bad)}
+.pq .why{display:none;margin-top:10px;font-size:16px}
+.pq.done .why{display:block}
+.score{display:inline-block;background:var(--pop);color:#17120f;font-weight:600;border-radius:999px;padding:2px 12px;font-size:15px}
+
+/* visualiser */
+.viz{background:var(--panel);border-radius:14px;padding:14px;margin:16px 0}
+.hero .viz{background:#00000026;color:#fff}
+.viz .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.viz .chips button{font:600 14px "Source Sans 3",sans-serif;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;min-height:36px;cursor:pointer}
+.viz .chips button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.viz .sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.viz .side{background:var(--bg);border-radius:10px;padding:10px;color:var(--ink)}
+.viz .side h4{margin:0 0 6px;font:800 16px Archivo,sans-serif}
+.viz .side h4 small{font:400 13px "Source Sans 3",sans-serif;color:var(--mute)}
+.viz .src{font:13px/1.5 "JetBrains Mono",monospace;background:var(--code);color:#f4ecea;border-radius:8px;padding:8px 0;overflow-x:auto;margin-bottom:8px}
+.viz .src div{padding:0 10px;white-space:pre;min-height:1.5em}
+.viz .src div.cur{background:#ffcf3a33;box-shadow:inset 4px 0 0 #ffcf3a}
+.viz svg{width:100%;display:block}
+.viz svg text{font-family:"JetBrains Mono",monospace;font-size:13px}
+.viz .vout{font:13px "JetBrains Mono",monospace;background:var(--code);color:#d6f5e3;border-radius:8px;padding:6px 10px;margin-top:6px;white-space:pre-wrap;min-height:1.6em}
+.viz .verr{font:600 14px "Source Sans 3",sans-serif;color:var(--bad);margin:4px 0}
+.viz .ctrl{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.viz .ctrl .stp{font:600 14px "Source Sans 3",sans-serif;color:var(--mute)}
+.hero .viz .ctrl .stp{color:#ffe9ec}
+.viz .vnote{margin-top:10px;background:var(--bg);border-left:4px solid var(--pop);border-radius:0 8px 8px 0;padding:10px 14px;color:var(--ink);font-size:16px}
+.viz .cppnote{font-size:15px;color:var(--mute);padding:8px 4px}
+
+/* small widgets */
+.widget{background:var(--panel);border-radius:12px;padding:14px 16px;margin:14px 0}
+.widget label{font-weight:600;font-size:15px}
+.widget input[type=text],.widget input[type=number],.widget select{font:15px "JetBrains Mono",monospace;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:6em}
+.widget input.wide{width:14em}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.chars{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0;font:16px "JetBrains Mono",monospace}
+.chars span{display:inline-grid;place-items:center;width:2.1em;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:2px 0;line-height:1.2}
+.chars span small{font-size:11px;color:var(--mute)}
+.chars span.pick{background:var(--pop);color:#17120f;border-color:var(--pop)}
+.chars span.pick small{color:#5d5452}
+.wres{font:15px "JetBrains Mono",monospace;background:var(--code);color:#d6f5e3;border-radius:8px;padding:8px 12px;white-space:pre-wrap}
+.grid5{display:inline-grid;gap:3px;font:15px "JetBrains Mono",monospace;margin:8px 0}
+.grid5 span{display:grid;place-items:center;min-width:3.2em;height:2.2em;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.grid5 span.h{background:var(--pop);color:#17120f;border-color:var(--pop)}
+.grid5 span.hd{font-family:"Source Sans 3",sans-serif;font-size:13px;color:var(--mute);background:none;border:0}
+.gtab td,.gtab th{font:14px "JetBrains Mono",monospace;padding:4px 10px}
+.g0{background:color-mix(in srgb,#ffcf3a 40%,transparent)}.g1{background:color-mix(in srgb,#7ea0ff 35%,transparent)}.g2{background:color-mix(in srgb,#5fd498 35%,transparent)}.g3{background:color-mix(in srgb,#ff8a80 35%,transparent)}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-weight:400}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--red)}
+/* design polish */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#ff3b5c55,transparent 60%),var(--redbg)}
+.hero h1{margin-bottom:14px}
+.heroprog{display:flex;align-items:center;gap:12px;margin-top:18px;font-weight:600;font-size:15px;color:#ffe9ec}
+.heroprog .bar{flex:1;max-width:260px;height:10px;border-radius:99px;background:#0003;overflow:hidden}
+.heroprog .bar i{display:block;height:100%;width:0;background:var(--pop);border-radius:99px;transition:width .4s}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:#1a0b0e;border-radius:16px;padding:22px 18px;position:relative;box-shadow:0 20px 40px #0004}
+.strip::before,.strip::after{content:"";position:absolute;left:10px;right:10px;height:8px;background:repeating-linear-gradient(90deg,#ffffff38 0 14px,transparent 14px 28px);border-radius:3px}
+.strip::before{top:7px}.strip::after{bottom:7px}
+.frame{display:grid;gap:4px;text-align:left;background:#fff;color:#17120f;border:0;border-radius:10px;padding:14px 16px;cursor:pointer;font:inherit;transition:transform .15s,box-shadow .15s}
+.frame:hover{transform:translateY(-3px);box-shadow:0 8px 18px #0006}
+.frame .ic{font-size:26px;line-height:1}
+.frame b{font:800 18px Archivo,sans-serif}
+.frame code{background:#f4ecea;color:#7a0a1c;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.frame small{color:#5d5452;font-size:13px}
+.frame.seen{box-shadow:inset 0 0 0 3px var(--pop)}
+nav .pbar{height:4px;background:var(--line)}
+nav .pbar i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+nav button.seen::after{content:" ✓";color:var(--green)}
+nav button[aria-selected=true].seen::after{color:#fff}
+.eyebrow{display:flex;gap:10px;align-items:center;font:600 14px "Source Sans 3",sans-serif;color:var(--mute);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+.eyebrow b{background:var(--red);color:#fff;border-radius:99px;padding:2px 10px;letter-spacing:0}
+h3{position:relative;padding-left:14px;margin-top:38px}
+h3::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:5px;border-radius:3px;background:var(--pop)}
+.card h3,.cards h3{padding-left:0}.card h3::before,.cards h3::before{display:none}
+.card{box-shadow:0 1px 0 var(--line),0 6px 18px #0000000d;border:1px solid var(--line)}
+.run{box-shadow:0 10px 24px #00000022}
+.pq{box-shadow:0 6px 16px #0000000f;border-color:var(--line)}
+.secnav{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:20px;border-top:2px solid var(--line);flex-wrap:wrap}
+.secnav button{font:600 16px "Source Sans 3",sans-serif;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:12px 18px;cursor:pointer;text-align:left;min-height:56px}
+.secnav button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.secnav button.nx{background:var(--red);border-color:var(--red);color:#fff;margin-left:auto;text-align:right}
+.secnav button.nx small{color:#ffe9ec}
+@media(max-width:820px){.strip{grid-template-columns:1fr 1fr}.frame code{display:none}}
+@media(max-width:900px){.viz .sides{grid-template-columns:1fr}}
+@media(max-width:820px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}.pq .opts{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">WiDS 6.0 · Week 0</span>
+      <h1>Learn the language before you teach the machine</h1>
+      <p>Before a computer can recommend Aarav a movie, someone has to write the code. This week that someone is you. We go from your very first <code>print</code> to classes, NumPy, pandas and charts: everything the next four weeks need.</p>
+      <p>No installation needed: every example runs right here in your browser. Click any frame of the film strip to jump straight in, or start from step 1.</p>
+      <div class="heroprog"><div class="bar"><i id="progFill"></i></div><span id="progText">0 of 10 steps visited</span></div>
+    </div>
+    <div class="strip" id="strip" aria-label="The five tools of Week 0">
+      <button class="frame" data-go="t-basics"><span class="ic">🐍</span><b>Python</b><code>print(f"{name} rated {r}")</code><small>Steps 2 to 4 · 2 h 15 min</small></button>
+      <button class="frame" data-go="t-names"><span class="ic">🧠</span><b>Names vs boxes</b><code>b = a; b.append(4)</code><small>Step 5 · 45 min · the bug-saver</small></button>
+      <button class="frame" data-go="t-class"><span class="ic">🎬</span><b>Classes</b><code>Movie("Dangal", "sports")</code><small>Step 6 · 30 min</small></button>
+      <button class="frame" data-go="t-numpy"><span class="ic">🔢</span><b>NumPy</b><code>ratings.mean(axis=0)</code><small>Step 7 · 40 min</small></button>
+      <button class="frame" data-go="t-pandas"><span class="ic">🐼</span><b>pandas</b><code>df.groupby("movie")</code><small>Step 8 · 40 min</small></button>
+      <button class="frame" data-go="t-plot"><span class="ic">📊</span><b>matplotlib</b><code>ax.bar(movies, avg)</code><small>Step 9 · 20 min</small></button>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Week 0 sections"><div class="scroll" role="tablist" id="tabs"></div><div class="pbar"><i id="navFill"></i></div></nav>
+
+<main>
+
+<!-- ============ 1. START ============ -->
+<section role="tabpanel" id="t-start" class="band">
+  <div class="cols">
+    <div class="read">
+      <h2>Never written code? Perfect.</h2>
+      <p>This page assumes nothing. Every idea comes with a tiny example you can <b>run and change right here in your browser</b>. No installation, no account.</p>
+      <h3>Three things on this page</h3>
+      <div class="cards">
+        <div class="card"><h3>▶ Run cells</h3><p>Dark boxes are real Python. Edit the code, press <b>Run</b> (or <b>Shift + Enter</b>). The first run takes about 10 seconds because your browser downloads Python once.</p></div>
+        <div class="card"><h3>? Predict cards</h3><p>Look at the code, <b>guess the output</b>, then click your answer. Guessing first is how you actually learn. Wrong guesses are the useful ones.</p></div>
+        <div class="card"><h3>⇄ Under the hood</h3><p>A step-by-step picture of what Python does in memory, next to what C++ would do. This is where the confusing bugs finally make sense.</p></div>
+      </div>
+      <h3>Try your first run cell</h3>
+      <p>Change <code>"Aarav"</code> to your own name and press Run.</p>
+      <div class="run" data-space="start"><textarea>name = "Aarav"                       # store some text in a variable called name
+print("Hello,", name)                # print shows things on the screen
+print(f"{name} has {3 + 2} movies")  # an f-string puts values inside {} into the text</textarea></div>
+      <div class="note"><b>Tip.</b> If a cell shows an error, read the yellow hint under it. Errors are normal; every programmer sees dozens a day. The hint tells you what Python is complaining about.</div>
+    </div>
+    <div class="card">
+      <h3>Your route through Week 0</h3>
+      <table>
+        <tr><th>Tab</th><th>Time</th></tr>
+        <tr><td>2. Python basics</td><td>45 min</td></tr>
+        <tr><td>3. Lists, tuples, dicts</td><td>45 min</td></tr>
+        <tr><td>4. Loops and functions</td><td>45 min</td></tr>
+        <tr><td>5. Names vs boxes ⭐</td><td>45 min</td></tr>
+        <tr><td>6. Classes</td><td>30 min</td></tr>
+        <tr><td>7. NumPy</td><td>40 min</td></tr>
+        <tr><td>8. pandas</td><td>40 min</td></tr>
+        <tr><td>9. matplotlib</td><td>20 min</td></tr>
+        <tr><td>10. Your Week 0 task</td><td>2 to 3 h</td></tr>
+      </table>
+      <p class="sample">Already know Python? Do only the predict cards on each tab. If you get almost all of them right, jump to the task.</p>
+      <p><b>Predict score so far:</b> <span class="score" id="totalScore">0 / 0</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. BASICS ============ -->
+<section role="tabpanel" id="t-basics" class="band">
+  <div class="read">
+    <h2>Python basics: values, names and operators</h2>
+    <p>A program is a list of instructions that run from top to bottom. Most instructions do one of two things: make a <b>value</b> or give a value a <b>name</b>.</p>
+
+    <h3>Values have types</h3>
+    <div class="scroll"><table>
+      <tr><th>Type</th><th>Example</th><th>What it is</th></tr>
+      <tr><td><code>int</code></td><td><code>5</code>, <code>-12</code></td><td>Whole number (no size limit in Python)</td></tr>
+      <tr><td><code>float</code></td><td><code>3.5</code>, <code>2.0</code>, <code>1e3</code></td><td>Number with a decimal point</td></tr>
+      <tr><td><code>str</code></td><td><code>"Dangal"</code>, <code>'hi'</code></td><td>Text (single or double quotes)</td></tr>
+      <tr><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>Yes or no (capital T and F)</td></tr>
+      <tr><td><code>NoneType</code></td><td><code>None</code></td><td>"Nothing here"</td></tr>
+    </table></div>
+    <div class="run" data-space="basics"><textarea>rating = 4                 # an int
+average = 3.75             # a float
+title = "3 Idiots"         # a str (text)
+watched = True             # a bool
+print(type(rating), type(average), type(title), type(watched))   # type() tells you the type</textarea></div>
+
+    <h3>Names do not have fixed types</h3>
+    <p>In Python you never declare a type. The same name can point to an int now and a str later. This is called <b>dynamic typing</b>.</p>
+    <div class="run" data-space="basics"><textarea>x = 10                     # x points to an int
+print(x, type(x))          # 10 <class 'int'>
+x = "hello"                # now x points to a str, and Python does not complain
+print(x, type(x))          # hello <class 'str'>
+a, b, c = 10, 20, 30       # give three names three values in one line
+a, b = b, a                # swap two values in one line, no temporary variable needed
+print(a, b, c)             # 20 10 30</textarea></div>
+    <div class="cpp"><b>Coming from C++?</b> In C++ you write <code>int x = 10;</code> and <code>x</code> can only ever hold ints. Swapping needs a temporary: <code>int t = a; a = b; b = t;</code>. The reason Python can do all this is the big idea of tab 5: a Python name is a <i>label</i>, not a typed box.</div>
+
+    <h3>Arithmetic: the operators that surprise people</h3>
+    <div class="scroll"><table>
+      <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+      <tr><td><code>/</code></td><td>Division, <b>always gives a float</b></td><td><code>6 / 3</code></td><td><code>2.0</code></td></tr>
+      <tr><td><code>//</code></td><td>Floor division: round <b>down</b></td><td><code>7 // 2</code>, <code>-7 // 2</code></td><td><code>3</code>, <code>-4</code></td></tr>
+      <tr><td><code>%</code></td><td>Remainder</td><td><code>7 % 2</code></td><td><code>1</code></td></tr>
+      <tr><td><code>**</code></td><td>Power</td><td><code>2 ** 10</code></td><td><code>1024</code></td></tr>
+      <tr><td><code>int(x)</code></td><td>Chop off the decimals (toward zero)</td><td><code>int(30.87)</code>, <code>int(-2.34)</code></td><td><code>30</code>, <code>-2</code></td></tr>
+      <tr><td><code>round(x, n)</code></td><td>Round to n decimals</td><td><code>round(3.14159, 2)</code></td><td><code>3.14</code></td></tr>
+    </table></div>
+    <div class="cpp"><b>C++ difference.</b> In C++, <code>7 / 2</code> is <code>3</code> (integer division) and <code>-7 / 2</code> is <code>-3</code> (rounds toward zero). In Python, <code>7 / 2</code> is <code>3.5</code> and <code>-7 // 2</code> is <code>-4</code> (rounds down, toward minus infinity).</div>
+    <div class="run" data-space="basics"><textarea>print(7 / 2, 7 // 2, 7 % 2)    # 3.5 3 1
+print(-7 // 2)                 # -4, floor goes DOWN to the next whole number
+print(int(-2.34), int(30.87))  # -2 30, int() just chops the decimals off
+print(True + True, True * 5)   # 2 5, because True behaves like 1 and False like 0</textarea></div>
+
+    <h3><code>and</code> / <code>or</code> return a value, not just True or False</h3>
+    <p><code>a and b</code> gives back <code>a</code> if <code>a</code> is "falsy" (like <code>0</code>, <code>""</code>, <code>None</code>, <code>[]</code>), otherwise it gives back <code>b</code>. <code>a or b</code> gives back <code>a</code> if it is "truthy", otherwise <code>b</code>. Do not mix them up with <code>&amp;</code> and <code>|</code>, which work on the binary bits of numbers.</p>
+    <div class="run" data-space="basics"><textarea>print(1 and 100)     # 100: 1 is truthy, so Python returns the second value
+print(100 and 1)     # 1
+print(1 and 0)       # 0: the second value is returned even though it is falsy
+print(0 or "film")   # film: 0 is falsy, so or returns the second value
+print(2 & 3)         # 2: bitwise AND, 10 & 11 in binary is 10, which is 2</textarea></div>
+
+    <h3>Strings: text you can slice</h3>
+    <p>Each character has a position (index) starting at <b>0</b>. Negative indexes count from the end. A <b>slice</b> <code>s[start:stop:step]</code> takes characters from <code>start</code> up to <b>but not including</b> <code>stop</code>.</p>
+    <div class="widget" id="slicer">
+      <div class="row"><label>s = <input type="text" class="wide" id="slS" value="hello world"></label></div>
+      <div class="row"><label>start <input type="text" id="sl1" value="0"></label><label>stop <input type="text" id="sl2" value="5"></label><label>step <input type="text" id="sl3" value=""></label><span class="sample">Leave a box empty to use the default. Try -5, 10, or step -1.</span></div>
+      <div class="chars" id="slChars"></div>
+      <div class="wres" id="slOut"></div>
+    </div>
+    <ul>
+      <li>Slicing <b>never</b> gives an error for out-of-range numbers. <code>s[3:100]</code> just stops at the end, and <code>s[7:5]</code> is the empty string <code>""</code>.</li>
+      <li><code>s[::-1]</code> reverses a string.</li>
+      <li>Indexing one character out of range (<code>s[100]</code>) <b>is</b> an error: <code>IndexError</code>.</li>
+    </ul>
+    <div class="run" data-space="basics"><textarea>s = "hello world"                 # a string with 11 characters
+print(s[0], s[-1])               # h d: first and last character
+print(s[0:5], s[6:])             # hello world: a missing stop means "to the end"
+print(s[::-1])                   # dlrow olleh: step -1 walks backwards
+print(len(s), "lo" in s)         # 11 True: length, and "is this text inside?"
+print(s.upper(), s.replace("world", "WiDS"))   # methods give back NEW strings
+print("Ab" < "ab", ord("A"), chr(97))          # True 65 a: comparison uses character codes</textarea></div>
+
+    <h3>Splitting and joining text</h3>
+    <div class="run" data-space="basics"><textarea>line = "  3 Idiots,   Dangal ,Jawan "        # messy text, like real data
+print(line.split(","))                       # split at every comma
+print([part.strip() for part in line.split(",")])   # strip() removes spaces at both ends
+print(" a  b ".split(" "))                   # split(" ") keeps empty pieces between double spaces
+print(" a  b ".split())                      # split() with nothing splits on any whitespace, no empty pieces
+print(" | ".join(["3 Idiots", "Dangal"]))   # join glues a list of STRINGS together</textarea></div>
+
+    <h3>Converting between types</h3>
+    <div class="run" data-space="basics" data-expect-error><textarea>print(int("42") + 1)        # 43: text to number
+print(str(42) + "!")        # 42!: number to text
+print(float("3.5") * 2)     # 7.0
+print("5" + 5)              # error: you cannot add text and a number. Fix: int("5") + 5</textarea></div>
+
+    <h3>Predict the output <span class="score" data-score="basics">0 / 0</span></h3>
+    <div class="pqs" data-group="basics">
+      <div class="pq" data-out="3.5 3"><pre>print(7 / 2, 7 // 2)</pre><div class="opts"><button data-ok>3.5 3</button><button>3 3</button><button>3.5 3.5</button><button>3 3.5</button></div><div class="why"><code>/</code> always gives a float. <code>//</code> rounds down to a whole number.</div></div>
+      <div class="pq" data-out="-4"><pre>print(-7 // 2)</pre><div class="opts"><button>-3</button><button data-ok>-4</button><button>-3.5</button><button>3</button></div><div class="why">-3.5 rounded <b>down</b> is -4. C++ would give -3 because it rounds toward zero.</div></div>
+      <div class="pq" data-out="2.0"><pre>c = 6 / 3
+print(c)</pre><div class="opts"><button>2</button><button data-ok>2.0</button><button>2.00</button><button>Error</button></div><div class="why">Even when it divides exactly, <code>/</code> returns a float.</div></div>
+      <div class="pq" data-out="-2"><pre>print(int(-2.9))</pre><div class="opts"><button>-3</button><button data-ok>-2</button><button>-2.9</button><button>Error</button></div><div class="why"><code>int()</code> chops the decimals off (toward zero). It does not round, and it does not floor.</div></div>
+      <div class="pq" data-out="3"><pre>print(True + True + True)</pre><div class="opts"><button>TrueTrueTrue</button><button>True</button><button data-ok>3</button><button>Error</button></div><div class="why"><code>bool</code> is a kind of <code>int</code>: <code>True</code> is 1 and <code>False</code> is 0.</div></div>
+      <div class="pq" data-out="100 1 film"><pre>print(1 and 100, 100 and 1, 0 or "film")</pre><div class="opts"><button>True True True</button><button data-ok>100 1 film</button><button>1 100 0</button><button>True True film</button></div><div class="why"><code>and</code> returns the last value it had to look at; <code>or</code> returns the first truthy one.</div></div>
+      <div class="pq" data-out="2 3"><pre>print(2 &amp; 3, 2 and 3)</pre><div class="opts"><button>True True</button><button>2 2</button><button data-ok>2 3</button><button>3 3</button></div><div class="why"><code>&amp;</code> works on bits (10 AND 11 is 10, which is 2). <code>and</code> returns the second value because 2 is truthy.</div></div>
+      <div class="pq" data-out="worl"><pre>s = "hello world"
+print(s[-5:10])</pre><div class="opts"><button>world</button><button data-ok>worl</button><button>Error</button><button>dlrow</button></div><div class="why">-5 is the <code>w</code>. Stop 10 is the <code>d</code>, which is <b>not</b> included.</div></div>
+      <div class="pq" data-out="True"><pre>s = "hello world"
+print(s[7:5] == "")</pre><div class="opts"><button data-ok>True</button><button>False</button><button>IndexError</button><button>"wo"</button></div><div class="why">When start is after stop, the slice is simply empty. Slices never raise errors.</div></div>
+      <div class="pq" data-out="555 15"><pre>print("5" * 3, 5 * 3)</pre><div class="opts"><button>15 15</button><button data-ok>555 15</button><button>Error</button><button>555 555</button></div><div class="why"><code>*</code> on a string repeats it. On numbers it multiplies.</div></div>
+      <div class="pq" data-out="['', 'a', '', 'b', '']"><pre>print(" a  b ".split(" "))</pre><div class="opts"><button>['a', 'b']</button><button data-ok>['', 'a', '', 'b', '']</button><button>[' a', ' b ']</button><button>['a', '', 'b']</button></div><div class="why">With an explicit <code>" "</code>, every single space is a cut, so you get empty pieces. Plain <code>split()</code> would give <code>['a', 'b']</code>.</div></div>
+      <div class="pq" data-out="5&gt;3 True"><pre>print("5&gt;3", 5 &gt; 3)</pre><div class="opts"><button>True True</button><button>5&gt;3 5&gt;3</button><button data-ok>5&gt;3 True</button><button>Error</button></div><div class="why">Inside quotes it is just text. Without quotes Python evaluates the comparison.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. COLLECTIONS ============ -->
+<section role="tabpanel" id="t-coll" class="band">
+  <div class="read">
+    <h2>Lists, tuples, dictionaries and sets</h2>
+    <p>Real data is never one value. It is a list of ratings, a table of movies, a set of genres. Python has four built-in containers.</p>
+    <div class="scroll"><table>
+      <tr><th>Container</th><th>Looks like</th><th>Ordered?</th><th>Can change? (mutable)</th><th>Use it for</th></tr>
+      <tr><td>list</td><td><code>[4, 5, 1]</code></td><td>Yes, by index</td><td><b>Yes</b></td><td>A sequence that grows or changes</td></tr>
+      <tr><td>tuple</td><td><code>(4, 5, 1)</code></td><td>Yes, by index</td><td>No</td><td>A fixed group, e.g. (row, column)</td></tr>
+      <tr><td>dict</td><td><code>{"Dangal": 5}</code></td><td>Keeps insertion order</td><td><b>Yes</b></td><td>Look up a value by a key</td></tr>
+      <tr><td>set</td><td><code>{"comedy", "sci-fi"}</code></td><td>No</td><td><b>Yes</b></td><td>Unique items, fast "is it in here?"</td></tr>
+    </table></div>
+
+    <h3>Lists</h3>
+    <div class="run" data-space="coll"><textarea>ratings = [5, 4, 1, 1]          # a list of Aarav's ratings
+print(ratings[0], ratings[-1])  # 5 1: indexing works like strings
+ratings.append(3)               # add one item at the end (changes the list itself)
+ratings.extend([2, 5])          # add several items at the end
+ratings.insert(0, 4)            # insert 4 at position 0
+print(ratings)                  # [4, 5, 4, 1, 1, 3, 2, 5]
+ratings.remove(1)               # remove the FIRST 1 it finds
+last = ratings.pop()            # remove and give back the last item
+print(ratings, last)            # [4, 5, 4, 1, 3, 2] 5
+print(len(ratings), max(ratings), sum(ratings) / len(ratings))   # 6 5 3.1666666666666665</textarea></div>
+    <div class="note"><b>Classic trap:</b> <code>nums.sort()</code> sorts the list <i>in place</i> and returns <code>None</code>. <code>sorted(nums)</code> leaves <code>nums</code> alone and returns a <i>new</i> sorted list. Writing <code>nums = nums.sort()</code> throws your list away.</div>
+    <div class="run" data-space="coll"><textarea>nums = [3, 1, 2]                 # an unsorted list
+new = sorted(nums)               # sorted() makes a NEW list
+print(nums, new)                 # [3, 1, 2] [1, 2, 3]: the original is untouched
+result = nums.sort()             # .sort() changes nums itself
+print(nums, result)              # [1, 2, 3] None: .sort() gives back nothing</textarea></div>
+
+    <h3>Slices make copies, slice assignment changes the original</h3>
+    <div class="run" data-space="coll"><textarea>L = ["one", "two", "three"]      # a list of three strings
+part = L[0:2]                    # reading a slice makes a NEW list
+part[0] = "changed"              # change the new list
+print(L)                         # ['one', 'two', 'three']: original untouched
+L[0:2] = ["a"]                   # ASSIGNING to a slice replaces that part of L itself
+print(L)                         # ['a', 'three']</textarea></div>
+
+    <h3>Tuples</h3>
+    <div class="run" data-space="coll" data-expect-error><textarea>point = (2, 3)                   # a tuple: like a list, but cannot be changed
+row, col = point                 # unpacking: give each part a name
+print(row, col)                  # 2 3
+one = (3,)                       # a one-item tuple NEEDS the comma
+not_tuple = (3)                  # without it, the brackets are just maths brackets
+print(type(one), type(not_tuple))   # <class 'tuple'> <class 'int'>
+point[0] = 9                     # error: tuples cannot be changed</textarea></div>
+
+    <h3>Dictionaries</h3>
+    <div class="run" data-space="coll"><textarea>aarav = {"3 Idiots": 5, "Dangal": 4}   # key: value pairs
+print(aarav["Dangal"])                  # 4: look up by key, not by position
+aarav["Jawan"] = 3                      # a new key adds a pair
+aarav["Dangal"] = 5                     # an existing key updates its value
+print(aarav)                            # {'3 Idiots': 5, 'Dangal': 5, 'Jawan': 3}
+print(aarav.get("Inception", "not rated"))   # get() gives a default instead of an error
+for movie, stars in aarav.items():      # loop over (key, value) pairs
+    print(movie, "->", stars)           # one line per movie
+print("Dangal" in aarav, list(aarav.keys()))  # True, then the list of keys
+del aarav["Jawan"]                      # delete a pair
+print(len(aarav))                       # 2</textarea></div>
+    <p>Keys must be <b>immutable</b> (str, int, tuple). A list cannot be a key, because if the list changed, Python could no longer find it.</p>
+
+    <h3>Sets and list comprehensions</h3>
+    <div class="run" data-space="coll"><textarea>genres = ["comedy", "sci-fi", "comedy", "drama", "sci-fi"]   # repeated items
+unique = set(genres)                     # a set keeps each item once
+print(unique, len(unique))               # 3 unique genres (order may vary)
+ratings = [5, 4, 1, 1, 3]                # a list of ratings
+doubled = [r * 2 for r in ratings]       # comprehension: build a new list in one line
+loved = [r for r in ratings if r >= 4]   # keep only the items that pass a test
+print(doubled, loved)                    # [10, 8, 2, 2, 6] [5, 4]
+roots = [2, "N", 3, "N"]                 # remove every "N" from a list
+print([x for x in roots if x != "N"])    # [2, 3]</textarea></div>
+
+    <h3>Predict the output <span class="score" data-score="coll">0 / 0</span></h3>
+    <div class="pqs" data-group="coll">
+      <div class="pq" data-out="None"><pre>nums = [3, 1, 2]
+result = nums.sort()
+print(result)</pre><div class="opts"><button>[1, 2, 3]</button><button data-ok>None</button><button>[3, 1, 2]</button><button>Error</button></div><div class="why"><code>.sort()</code> changes the list in place and returns <code>None</code>.</div></div>
+      <div class="pq" data-out="int"><pre>t = (3)
+print(type(t).__name__)</pre><div class="opts"><button>tuple</button><button data-ok>int</button><button>list</button><button>Error</button></div><div class="why">Brackets alone do not make a tuple. The comma does: <code>(3,)</code>.</div></div>
+      <div class="pq" data-out="[1, 2, 3]"><pre>a = [1, 2, 3]
+b = a[:]
+b.append(4)
+print(a)</pre><div class="opts"><button data-ok>[1, 2, 3]</button><button>[1, 2, 3, 4]</button><button>[4]</button><button>Error</button></div><div class="why"><code>a[:]</code> is a slice of the whole list, so it is a new copy.</div></div>
+      <div class="pq" data-out="['a', 'three']"><pre>L = ["one", "two", "three"]
+L[0:2] = ["a"]
+print(L)</pre><div class="opts"><button>['a', 'two', 'three']</button><button data-ok>['a', 'three']</button><button>Error</button><button>['a']</button></div><div class="why">Assigning to a slice replaces those positions, and the list can shrink.</div></div>
+      <div class="pq" data-out="{'a': 5, 'b': 2}"><pre>d = {"a": 1}
+d["b"] = 2
+d["a"] = 5
+print(d)</pre><div class="opts"><button>{'a': 1, 'b': 2, 'a': 5}</button><button data-ok>{'a': 5, 'b': 2}</button><button>Error</button><button>{'b': 2, 'a': 5}</button></div><div class="why">Keys are unique. Assigning to an existing key updates it in place, keeping its position.</div></div>
+      <div class="pq" data-out="Error:TypeError"><pre>d = {[1, 2]: "x"}
+print(d)</pre><div class="opts"><button>{[1, 2]: 'x'}</button><button data-ok>TypeError</button><button>{1: 'x', 2: 'x'}</button><button>{}</button></div><div class="why">Lists are mutable, so they cannot be dictionary keys ("unhashable type: list"). Use a tuple <code>(1, 2)</code> instead.</div></div>
+      <div class="pq" data-out="3"><pre>print(len({1, 2, 2, 3, 3, 3}))</pre><div class="opts"><button>6</button><button data-ok>3</button><button>1</button><button>Error</button></div><div class="why">A set keeps only unique items.</div></div>
+      <div class="pq" data-out="Error:TypeError"><pre>print(", ".join([1, 2, 3]))</pre><div class="opts"><button>1, 2, 3</button><button>[1, 2, 3]</button><button data-ok>TypeError</button><button>123</button></div><div class="why"><code>join</code> only works on a list of strings. Fix: <code>", ".join(str(x) for x in [1, 2, 3])</code>.</div></div>
+      <div class="pq" data-out="x&#10;y"><pre>for k in {"x": 1, "y": 2}:
+    print(k)</pre><div class="opts"><button data-ok>x then y</button><button>1 then 2</button><button>('x', 1) then ('y', 2)</button><button>Error</button></div><div class="why">Looping over a dict gives its <b>keys</b>. Use <code>.items()</code> for pairs or <code>.values()</code> for values.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. LOOPS AND FUNCTIONS ============ -->
+<section role="tabpanel" id="t-flow" class="band">
+  <div class="read">
+    <h2>Loops, decisions and functions</h2>
+    <h3>Indentation is the syntax</h3>
+    <p>C++ uses <code>{ }</code> to group lines. Python uses <b>indentation</b> (4 spaces). The colon <code>:</code> says "an indented block starts now".</p>
+    <div class="run" data-space="flow"><textarea>rating = 4                         # try changing this to 2 or 5
+if rating >= 5:                    # condition, then a colon
+    print("Loved it")              # runs only if the condition is True
+elif rating >= 3:                  # "else if"
+    print("It was fine")
+else:                              # everything else
+    print("Skip it")
+print("This line is not indented, so it always runs")</textarea></div>
+
+    <h3><code>for</code> loops and <code>range</code></h3>
+    <p><code>range(start, stop, step)</code> produces numbers from start up to <b>but not including</b> stop.</p>
+    <div class="widget">
+      <div class="row"><label>range( <input type="text" id="rg1" value="0">, <input type="text" id="rg2" value="10">, <input type="text" id="rg3" value="2"> )</label></div>
+      <div class="wres" id="rgOut"></div>
+    </div>
+    <div class="run" data-space="flow"><textarea>movies = ["3 Idiots", "Dangal", "Inception"]   # a list to loop over
+for m in movies:                       # m becomes each item in turn
+    print("Now showing:", m)
+for i, m in enumerate(movies):         # enumerate gives the position too
+    print(i, m)
+for n in range(10, 4, -2):             # counting down in steps of 2
+    print(n, end=" ")                  # end=" " prints a space instead of a new line</textarea></div>
+
+    <h3>The loop variable cannot steer a <code>for</code> loop</h3>
+    <p>This one comes up all the time. In Python, <code>for</code> asks <code>range</code> for the next value at the start of every round, so changing the loop variable inside does not affect how many times it runs. In C++ the counter <i>is</i> the loop. See it in motion in tab 5, example "Loop variable".</p>
+    <div class="run" data-space="flow"><textarea>for a in range(6):        # the loop will run 6 times, whatever we do to a
+    a = ord("m")           # ord gives the character code of "m", which is 109
+    print(chr(a), end="")  # chr turns 109 back into "m". Prints mmmmmm</textarea></div>
+
+    <h3><code>while</code>, <code>break</code>, <code>continue</code> and the loop <code>else</code></h3>
+    <div class="run" data-space="flow"><textarea>lives = 3                          # keep looping while this is above 0
+while lives > 0:                   # check the condition before each round
+    print("Lives left:", lives)
+    lives = lives - 1              # without this line the loop would never stop
+for x in [1, 2, 3]:                # search for 5 in a list
+    if x == 5:
+        print("found")
+        break                      # break leaves the loop immediately
+else:                              # a loop else runs only if the loop did NOT break
+    print("not found")</textarea></div>
+
+    <h3>Functions: name a piece of work, reuse it</h3>
+    <div class="run" data-space="flow"><textarea>def average(numbers):                  # def, a name, the parameters, a colon
+    total = sum(numbers)               # numbers is a local name inside the function
+    return total / len(numbers)        # return sends a value back to the caller
+
+print(average([5, 4, 1, 1]))           # 2.75
+
+def interest(principal, time=2, rate=0.10):   # parameters with default values come LAST
+    return principal * time * rate
+
+print(interest(2000))                  # uses both defaults: 400.0
+print(interest(2000, rate=0.05))       # keyword argument: skip time, set rate. 200.0
+print(interest(rate=0.05, principal=2000, time=1))   # keywords can come in any order. 100.0
+
+def min_max(numbers):                  # a function can return several values
+    return min(numbers), max(numbers)  # they come back packed in a tuple
+
+low, high = min_max([5, 4, 1, 1])      # unpack the tuple into two names
+print(low, high)                       # 1 5</textarea></div>
+    <ul>
+      <li><code>def f(a=1, b):</code> is a <b>SyntaxError</b>: defaults must come after the normal parameters.</li>
+      <li><code>f(rate=0.1, 2000)</code> is a <b>SyntaxError</b>: no positional argument after a keyword argument.</li>
+      <li>A function with no <code>return</code> gives back <code>None</code>. Code after <code>return</code> never runs.</li>
+      <li><code>print</code> shows a value; <code>return</code> hands it back so you can use it. They are not the same.</li>
+    </ul>
+
+    <h3>Scope: which <code>num</code> is it?</h3>
+    <p>When Python sees a name, it searches <b>L</b>ocal (inside this function), then <b>E</b>nclosing functions, then <b>G</b>lobal (the main file), then <b>B</b>uilt-in (like <code>print</code>). This is the <b>LEGB rule</b>. The catch: if a function <i>assigns</i> to a name anywhere, that name is local for the <b>whole</b> function.</p>
+    <div class="run" data-space="flow"><textarea>num = 4                    # a global name
+def show():
+    print(num)             # no assignment in this function, so Python finds the global: 4
+show()
+
+def change_locally():
+    num = 3                # assignment makes a NEW local num, the global is untouched
+    print("inside:", num)  # inside: 3
+change_locally()
+print("outside:", num)     # outside: 4
+
+def change_globally():
+    global num             # "I mean the global num"
+    num = num + 2          # now this updates the global
+change_globally()
+print("after global:", num)   # after global: 6</textarea></div>
+    <div class="run" data-space="flow" data-expect-error><textarea>num = 4                    # a global name
+def broken():
+    print(num)             # looks like it should print 4...
+    num = 3                # ...but this line makes num local for the WHOLE function
+broken()                   # UnboundLocalError: local num is used before it gets a value</textarea></div>
+    <p>One more from real student code: a name cannot be both a parameter and <code>global</code> in the same function. <code>def fun(lis): global lis</code> is a <b>SyntaxError</b>.</p>
+
+    <h3>Modules: borrowing other people's code</h3>
+    <div class="run" data-space="flow"><textarea>import math                         # load the math module; use it as math.something
+print(math.sqrt(81), math.pi)       # 9.0 3.141592653589793
+from math import pi                 # copy just the name pi into our own space
+pi = 4                              # we can now overwrite OUR pi...
+print(pi, math.pi)                  # 4 3.141592653589793: ...but math.pi is safe
+import random                       # random numbers
+random.seed(42)                     # a seed makes the "random" numbers repeat exactly
+print(random.randint(1, 10), random.choice(["3 Idiots", "Dangal", "Jawan"]))</textarea></div>
+
+    <h3>Predict the output <span class="score" data-score="flow">0 / 0</span></h3>
+    <div class="pqs" data-group="flow">
+      <div class="pq" data-out="10&#10;10&#10;10"><pre>for i in range(3):
+    i = 10
+    print(i)</pre><div class="opts"><button>10 (once)</button><button data-ok>10, 10, 10</button><button>0, 1, 2</button><button>Infinite loop</button></div><div class="why"><code>range</code> hands out the next value each round and overwrites <code>i</code>. The loop still runs 3 times. In C++, <code>for (int i = 0; i &lt; 3; i++) { i = 10; }</code> would stop after one round.</div></div>
+      <div class="pq" data-out="[10, 8, 6]"><pre>print(list(range(10, 4, -2)))</pre><div class="opts"><button>[10, 8, 6, 4]</button><button data-ok>[10, 8, 6]</button><button>[]</button><button>[4, 6, 8, 10]</button></div><div class="why">The stop value 4 is never included.</div></div>
+      <div class="pq" data-out="not found"><pre>for x in [1, 2, 3]:
+    if x == 5:
+        break
+else:
+    print("not found")</pre><div class="opts"><button data-ok>not found</button><button>nothing</button><button>SyntaxError</button><button>not found (3 times)</button></div><div class="why">The loop finished without <code>break</code>, so its <code>else</code> runs once.</div></div>
+      <div class="pq" data-out="hi&#10;None"><pre>def greet():
+    print("hi")
+
+x = greet()
+print(x)</pre><div class="opts"><button>hi then hi</button><button data-ok>hi then None</button><button>None</button><button>hi</button></div><div class="why"><code>greet</code> prints but returns nothing, so <code>x</code> is <code>None</code>.</div></div>
+      <div class="pq" data-out="Error:UnboundLocalError"><pre>num = 4
+def show():
+    print(num)
+    num = 3
+show()</pre><div class="opts"><button>4</button><button>3</button><button data-ok>UnboundLocalError</button><button>4 then 3</button></div><div class="why">The assignment makes <code>num</code> local for the whole function, so the <code>print</code> line asks for a local that has no value yet.</div></div>
+      <div class="pq" data-out="6"><pre>num = 4
+def change():
+    global num
+    num = num + 2
+change()
+print(num)</pre><div class="opts"><button>4</button><button data-ok>6</button><button>2</button><button>Error</button></div><div class="why"><code>global</code> makes the function work on the global name.</div></div>
+      <div class="pq" data-out="100.0"><pre>def interest(p, t=2, r=0.1):
+    return p * t * r
+print(interest(1000, r=0.05))</pre><div class="opts"><button>200.0</button><button data-ok>100.0</button><button>50.0</button><button>Error</button></div><div class="why"><code>t</code> uses its default 2, and <code>r</code> is 0.05: 1000 × 2 × 0.05.</div></div>
+      <div class="pq" data-out="4"><pre>from math import pi
+pi = 4
+print(pi)</pre><div class="opts"><button>3.141592653589793</button><button data-ok>4</button><button>Error</button><button>3</button></div><div class="why"><code>from math import pi</code> copies the name into your space, and your own assignment then replaces it.</div></div>
+      <div class="pq" data-out="2 1"><pre>def swap(a, b):
+    return b, a
+x, y = swap(1, 2)
+print(x, y)</pre><div class="opts"><button>1 2</button><button data-ok>2 1</button><button>(2, 1)</button><button>Error</button></div><div class="why">Two values come back as a tuple and are unpacked into <code>x</code> and <code>y</code>.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. NAMES VS BOXES ============ -->
+<section role="tabpanel" id="t-names" class="band">
+  <div class="read">
+    <h2>Names vs boxes: mutability, and how Python differs from C++</h2>
+    <p>This is the single most important idea for avoiding weird bugs, and the one most tutorials skip.</p>
+    <div class="cards">
+      <div class="card"><h3>C++: a variable is a box</h3><p><code>int a = 5;</code> makes a box called <code>a</code> with 5 inside. <code>b = a;</code> <b>copies</b> the 5 into another box. Two boxes, two copies.</p></div>
+      <div class="card"><h3>Python: a variable is a label</h3><p><code>a = 5</code> makes an object 5 somewhere in memory and sticks the label <code>a</code> on it. <code>b = a</code> sticks a <b>second label on the same object</b>. Nothing is copied.</p></div>
+    </div>
+    <p>Whether this matters depends on one question: <b>can the object itself change?</b></p>
+    <div class="scroll"><table>
+      <tr><th>Immutable (cannot change)</th><th>Mutable (can change in place)</th></tr>
+      <tr><td><code>int</code>, <code>float</code>, <code>bool</code>, <code>str</code>, <code>tuple</code>, <code>None</code></td><td><code>list</code>, <code>dict</code>, <code>set</code>, NumPy arrays, pandas DataFrames, objects of your own classes</td></tr>
+      <tr><td>"Changing" one actually makes a <b>new</b> object and moves the label. Other labels never notice.</td><td>Changing it (<code>.append</code>, <code>[i] =</code>, <code>+=</code>, <code>.sort()</code>) is seen through <b>every</b> label on it.</td></tr>
+    </table></div>
+  </div>
+
+  <h3>Under the hood: step through it</h3>
+  <p class="read">Pick an example, then press <b>Next</b>. Left: what Python does (labels on the left, objects on the right, arrows show which object each label points to). Right: what the same program does in C++ (each variable is a box).</p>
+  <div class="viz" id="mainViz"></div>
+
+  <div class="read">
+    <h3>The three golden rules</h3>
+    <div class="cards">
+      <div class="card"><h3>1. <code>=</code> never copies</h3><p>It only sticks a label on an object. To copy a list use <code>.copy()</code>, <code>list(x)</code> or <code>x[:]</code>. For lists inside lists use <code>copy.deepcopy(x)</code>.</p></div>
+      <div class="card"><h3>2. Changing an object is seen everywhere</h3><p>If two labels point at one list, <code>.append</code> through either label changes what both see. Function parameters are labels too.</p></div>
+      <div class="card"><h3>3. Rebinding a name affects only that name</h3><p><code>x = something_new</code> moves the <code>x</code> label. Every other label stays where it was.</p></div>
+    </div>
+
+    <h3>Python vs C++ at a glance</h3>
+    <div class="scroll"><table>
+      <tr><th>Situation</th><th>Python</th><th>C++</th></tr>
+      <tr><td><code>b = a</code> for a list / vector</td><td>Same object, two names</td><td>Full copy (unless <code>vector&lt;int&gt;&amp; b = a</code>)</td></tr>
+      <tr><td>Passing a list to a function</td><td>The function gets the same object: <code>.append</code> inside is visible outside; <code>r = []</code> inside is not</td><td>By value (copy) unless the parameter is <code>&amp;</code></td></tr>
+      <tr><td>Changing one character of a string</td><td>Not allowed: <code>TypeError</code></td><td><code>s[0] = 'j';</code> works</td></tr>
+      <tr><td>Changing the loop variable in <code>for</code></td><td>No effect on the loop</td><td>Changes the loop</td></tr>
+      <tr><td>Default argument <code>=[]</code> / <code>= {}</code></td><td>Made <b>once</b>, shared by every call</td><td>Made fresh on every call</td></tr>
+      <tr><td><code>[[0]*3]*3</code> / <code>vector(3, vector&lt;int&gt;(3))</code></td><td>3 labels on ONE row</td><td>3 separate rows</td></tr>
+      <tr><td>Integer division <code>-7 / 2</code></td><td><code>-7 // 2</code> is -4 (floor)</td><td><code>-7 / 2</code> is -3 (toward zero)</td></tr>
+    </table></div>
+
+    <h3>See identity for yourself: <code>id</code>, <code>is</code> and <code>==</code></h3>
+    <p><code>id(x)</code> is the object's address. <code>a is b</code> asks "same object?", while <code>a == b</code> asks "equal values?". Use <code>is</code> only for <code>None</code> (<code>if x is None</code>), and <code>==</code> for everything else.</p>
+    <div class="run" data-space="names"><textarea>a = [1, 2, 3]                  # one list object
+b = a                          # a second label on the SAME object
+c = [1, 2, 3]                  # a different object with equal values
+print(a == b, a is b)          # True True
+print(a == c, a is c)          # True False: equal, but not the same object
+print(id(a) == id(b), id(a) == id(c))   # True False: is compares these addresses
+b.append(4)                    # change the object through b
+print(a, c)                    # [1, 2, 3, 4] [1, 2, 3]: a sees it, c does not</textarea></div>
+
+    <h3>Shallow copy vs deep copy</h3>
+    <div class="run" data-space="names"><textarea>import copy                          # the copy module
+a = [[1, 2], [3]]                    # a list that contains lists
+shallow = a.copy()                   # new OUTER list, but the inner lists are shared
+deep = copy.deepcopy(a)              # copies everything, all the way down
+shallow[0].append(9)                 # change an inner list through the shallow copy
+print(a)                             # [[1, 2, 9], [3]]: the original changed!
+print(deep)                          # [[1, 2], [3]]: the deep copy is independent</textarea></div>
+
+    <h3>A tuple cannot change... but what is inside it might</h3>
+    <div class="run" data-space="names" data-expect-error><textarea>t = ([1, 2], 3)        # a tuple holding a list and an int
+t[0].append(9)         # allowed: we change the LIST, not the tuple
+print(t)               # ([1, 2, 9], 3)
+t[0] = [5]             # not allowed: this would change which object the tuple holds</textarea></div>
+
+    <h3>Predict the output <span class="score" data-score="names">0 / 0</span></h3>
+    <div class="pqs" data-group="names">
+      <div class="pq" data-out="['blue', 'green']"><pre>colors = ["red", "green"]
+b = colors
+b[0] = "blue"
+print(colors)</pre><div class="opts"><button>['red', 'green']</button><button data-ok>['blue', 'green']</button><button>Error</button><button>['blue']</button></div><div class="why"><code>b</code> and <code>colors</code> are two labels on one list.</div></div>
+      <div class="pq" data-out="[1, 2]"><pre>a = [1, 2]
+b = a
+a = a + [3]
+print(b)</pre><div class="opts"><button data-ok>[1, 2]</button><button>[1, 2, 3]</button><button>[3]</button><button>Error</button></div><div class="why"><code>a + [3]</code> builds a <b>new</b> list, and <code>a =</code> moves only the <code>a</code> label.</div></div>
+      <div class="pq" data-out="[1, 2, 3]"><pre>a = [1, 2]
+b = a
+a += [3]
+print(b)</pre><div class="opts"><button>[1, 2]</button><button data-ok>[1, 2, 3]</button><button>[3]</button><button>Error</button></div><div class="why">For lists, <code>+=</code> changes the object in place (like <code>.extend</code>), so <code>b</code> sees it.</div></div>
+      <div class="pq" data-out="hi"><pre>x = "hi"
+y = x
+x += "!"
+print(y)</pre><div class="opts"><button data-ok>hi</button><button>hi!</button><button>Error</button><button>!</button></div><div class="why">Strings are immutable, so <code>+=</code> has to make a new string and move <code>x</code>.</div></div>
+      <div class="pq" data-out="[[1, 2, 9], [3]]"><pre>a = [[1, 2], [3]]
+b = a.copy()
+b[0].append(9)
+print(a)</pre><div class="opts"><button>[[1, 2], [3]]</button><button data-ok>[[1, 2, 9], [3]]</button><button>Error</button><button>[[1, 2], [3], 9]</button></div><div class="why"><code>.copy()</code> is shallow: the inner lists are still shared.</div></div>
+      <div class="pq" data-out="True False"><pre>a = [1, 2, 3]
+b = [1, 2, 3]
+print(a == b, a is b)</pre><div class="opts"><button>True True</button><button data-ok>True False</button><button>False False</button><button>False True</button></div><div class="why">Equal values, two separate objects.</div></div>
+      <div class="pq" data-out="[[0, 5], [0, 5]]"><pre>grid = [[0] * 2] * 2
+grid[1][1] = 5
+print(grid)</pre><div class="opts"><button>[[0, 0], [0, 5]]</button><button data-ok>[[0, 5], [0, 5]]</button><button>Error</button><button>[[5, 5], [5, 5]]</button></div><div class="why"><code>* 2</code> repeats the <b>label</b> to one row. Use <code>[[0] * 2 for _ in range(2)]</code>.</div></div>
+      <div class="pq" data-out="[0, 1, 1]"><pre>def f(L):
+    L += [1]
+
+nums = [0]
+f(nums)
+f(nums)
+print(nums)</pre><div class="opts"><button>[0]</button><button data-ok>[0, 1, 1]</button><button>[0, 1]</button><button>Error</button></div><div class="why">The parameter <code>L</code> is a label on the caller's list, and <code>+=</code> changes it in place.</div></div>
+      <div class="pq" data-out="[1, 2, 3]"><pre>lst = [1, 2, 3]
+for x in lst:
+    x = x * 10
+print(lst)</pre><div class="opts"><button data-ok>[1, 2, 3]</button><button>[10, 20, 30]</button><button>Error</button><button>[30]</button></div><div class="why"><code>x = x * 10</code> moves the <code>x</code> label to a new int. The list still points to the old ints. Use <code>lst = [x * 10 for x in lst]</code>.</div></div>
+      <div class="pq" data-out="([1, 2, 9], 3)"><pre>t = ([1, 2], 3)
+t[0].append(9)
+print(t)</pre><div class="opts"><button>TypeError</button><button data-ok>([1, 2, 9], 3)</button><button>([1, 2], 3)</button><button>([1, 2], 3, 9)</button></div><div class="why">The tuple still holds the same list object; the list itself changed.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. CLASSES ============ -->
+<section role="tabpanel" id="t-class" class="band">
+  <div class="read">
+    <h2>Classes: make your own types</h2>
+    <p>A movie has <b>data</b> (title, genre, ratings) and <b>actions</b> (add a rating, compute the average). A <b>class</b> bundles both. It is a blueprint; each <b>object</b> made from it is one filled-in copy.</p>
+    <div class="scroll"><table>
+      <tr><th>Word</th><th>Plain English</th></tr>
+      <tr><td><code>class Movie:</code></td><td>"Here is a blueprint called Movie."</td></tr>
+      <tr><td><code>__init__</code></td><td>The setup step. Runs automatically when you make a new object.</td></tr>
+      <tr><td><code>self</code></td><td>"This particular object." <code>self.title</code> is this movie's title.</td></tr>
+      <tr><td>attribute</td><td>Data stored on the object: <code>self.ratings</code></td></tr>
+      <tr><td>method</td><td>A function inside the class: <code>def average(self)</code></td></tr>
+    </table></div>
+    <div class="run" data-space="class"><textarea>class Movie:                                   # the blueprint
+    def __init__(self, title, genre):          # setup: runs when a Movie is created
+        self.title = title                     # store data ON this object
+        self.genre = genre
+        self.ratings = []                      # every movie gets its OWN empty list
+
+    def add_rating(self, stars):               # a method: an action the object can do
+        if 1 <= stars <= 5:                    # only accept valid ratings
+            self.ratings.append(stars)
+
+    def average(self):                         # another method
+        if len(self.ratings) == 0:             # avoid dividing by zero
+            return 0
+        return sum(self.ratings) / len(self.ratings)
+
+    def __repr__(self):                        # how the object looks when printed
+        return f"Movie({self.title!r}, avg={self.average():.2f})"
+
+dangal = Movie("Dangal", "drama")              # make an object: __init__ runs here
+inception = Movie("Inception", "sci-fi")       # a second, separate object
+dangal.add_rating(5)                           # Python turns this into Movie.add_rating(dangal, 5)
+dangal.add_rating(4)
+dangal.add_rating(9)                           # ignored: not between 1 and 5
+inception.add_rating(3)
+print(dangal, inception)                       # each object keeps its own ratings
+print(dangal.ratings, inception.ratings)</textarea></div>
+    <div class="cpp"><b>C++ note.</b> C++ hides <code>this</code>; Python makes you write <code>self</code> explicitly as the first parameter of every method. Forget it and you get a <code>TypeError</code> about the number of arguments. Also, Python objects are always used through labels, so <code>m2 = m1</code> never copies the object (unlike copying a C++ struct).</div>
+
+    <h3>Objects that use other objects</h3>
+    <div class="run" data-space="class"><textarea>class Friend:                                  # a friend who rates movies
+    def __init__(self, name):
+        self.name = name
+        self.rated = {}                        # movie title -> stars
+
+    def rate(self, movie, stars):              # movie is a Movie object
+        self.rated[movie.title] = stars        # remember it for the friend
+        movie.add_rating(stars)                # and tell the movie too
+
+    def favourite(self):                       # the title with the most stars
+        return max(self.rated, key=self.rated.get)
+
+kabir = Friend("Kabir")                        # make a Friend object
+kabir.rate(inception, 5)                       # inception is the object from the cell above
+kabir.rate(dangal, 1)
+print(kabir.favourite(), inception)            # Inception Movie('Inception', avg=4.00)</textarea></div>
+
+    <h3>Inheritance: a new class that reuses an old one</h3>
+    <div class="run" data-space="class"><textarea>class Series(Movie):                           # a Series IS a Movie, plus seasons
+    def __init__(self, title, genre, seasons):
+        super().__init__(title, genre)         # do the normal Movie setup first
+        self.seasons = seasons                 # then add the extra part
+
+    def __repr__(self):                        # replace (override) the parent's version
+        return f"Series({self.title!r}, {self.seasons} seasons)"
+
+kota = Series("Kota Factory", "drama", 3)
+kota.add_rating(5)                             # add_rating comes from Movie for free
+print(kota, kota.average(), isinstance(kota, Movie))   # Series('Kota Factory', 3 seasons) 5.0 True</textarea></div>
+
+    <h3>The class attribute trap (mutability again)</h3>
+    <p>Data written directly under <code>class</code> (not inside <code>__init__</code>) belongs to the <b>class</b> and is <b>shared</b> by every object. With a list, that is almost always a bug.</p>
+    <div class="run" data-space="class"><textarea>class Watchlist:
+    items = []                     # BUG: one list shared by ALL watchlists
+
+    def add(self, title):
+        self.items.append(title)   # every object appends to the same shared list
+
+mine = Watchlist()
+yours = Watchlist()
+mine.add("Dangal")
+print(yours.items)                 # ['Dangal']: you never added anything!
+# Fix: create the list in __init__ with self.items = [] so each object gets its own</textarea></div>
+
+    <h3>Predict the output <span class="score" data-score="class">0 / 0</span></h3>
+    <div class="pqs" data-group="class">
+      <div class="pq" data-out="Jawan"><pre>class Movie:
+    def __init__(self, t):
+        self.t = t
+
+m = Movie("Dangal")
+n = m
+n.t = "Jawan"
+print(m.t)</pre><div class="opts"><button>Dangal</button><button data-ok>Jawan</button><button>Error</button><button>None</button></div><div class="why"><code>n = m</code> is a second label on the same object.</div></div>
+      <div class="pq" data-out="['Dangal']"><pre>class Watchlist:
+    items = []
+    def add(self, x):
+        self.items.append(x)
+
+a = Watchlist()
+b = Watchlist()
+a.add("Dangal")
+print(b.items)</pre><div class="opts"><button>[]</button><button data-ok>['Dangal']</button><button>Error</button><button>None</button></div><div class="why"><code>items</code> is a class attribute, so there is only one list for every watchlist.</div></div>
+      <div class="pq" data-out="Error:TypeError"><pre>class A:
+    def hi():
+        print("hi")
+
+A().hi()</pre><div class="opts"><button>hi</button><button data-ok>TypeError</button><button>None</button><button>NameError</button></div><div class="why">Python passes the object as the first argument automatically, but <code>hi</code> accepts none. Add <code>self</code>.</div></div>
+      <div class="pq" data-out="3"><pre>class Counter:
+    def __init__(self):
+        self.n = 0
+    def tick(self):
+        self.n += 1
+        return self
+
+c = Counter()
+c.tick().tick().tick()
+print(c.n)</pre><div class="opts"><button>1</button><button data-ok>3</button><button>0</button><button>Error</button></div><div class="why">Each <code>tick</code> returns the same object, so the calls chain on one counter.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. NUMPY ============ -->
+<section role="tabpanel" id="t-numpy" class="band">
+  <div class="read">
+    <h2>NumPy: maths on whole lists at once</h2>
+    <p>A NumPy <b>array</b> is a grid of numbers of one type. Operations apply to every element at once ("vectorised"), which is both shorter to write and up to 100 times faster than a Python loop. Every recommender in this course is built on arrays.</p>
+    <div class="run" data-space="numpy" data-pkgs="numpy"><textarea>import numpy as np                   # everyone imports it as np
+
+plain = [5, 4, 1, 1]                 # a Python list
+arr = np.array([5, 4, 1, 1])         # a NumPy array
+print(plain * 2)                     # [5, 4, 1, 1, 5, 4, 1, 1]: a list repeats
+print(arr * 2)                       # [10  8  2  2]: an array multiplies each element
+print(arr + 1, arr - arr.mean())     # add to every element; subtract the average from each
+print(arr.mean(), arr.max(), arr.sum(), arr.dtype)   # 2.75 5 11, and dtype: the type of every element (an int type)</textarea></div>
+
+    <h3>2D arrays and the meaning of <code>axis</code></h3>
+    <p>Rows are friends, columns are movies. <code>axis=0</code> means "collapse the rows" (one answer per <b>column</b>). <code>axis=1</code> means "collapse the columns" (one answer per <b>row</b>). Click to see it.</p>
+    <div class="widget">
+      <div class="row"><button class="btn" id="ax0">mean(axis=0)</button><button class="btn" id="ax1">mean(axis=1)</button><button class="btn" id="axn">mean()</button></div>
+      <div id="axGrid"></div>
+      <div class="wres" id="axOut">Pick a button.</div>
+    </div>
+    <div class="run" data-space="numpy" data-pkgs="numpy"><textarea>import numpy as np
+ratings = np.array([[5, 4, 1, 1],    # Aarav
+                    [4, 5, 1, 2],    # Meera
+                    [1, 1, 5, 4],    # Kabir
+                    [3, 2, 1, 1]])   # Zoya
+print(ratings.shape)                 # (4, 4): 4 rows, 4 columns
+print(ratings[2], ratings[2, 3])     # Kabir's row, and Kabir's rating of movie 3
+print(ratings[:, 0])                 # column 0: everyone's rating of 3 Idiots
+print(ratings.mean(axis=0))          # average per movie
+print(ratings.mean(axis=1))          # average per friend</textarea></div>
+
+    <h3>Masks: pick elements with a condition</h3>
+    <div class="run" data-space="numpy" data-pkgs="numpy"><textarea>aarav = ratings[0]                   # [5 4 1 1]
+print(aarav > 3)                     # [ True  True False False]: one True/False per element
+print(aarav[aarav > 3])              # [5 4]: keep only the elements where it is True
+print((ratings >= 4).sum(axis=0))    # how many people loved each movie</textarea></div>
+
+    <h3>Broadcasting: different shapes that still fit</h3>
+    <p>When shapes differ, NumPy stretches the smaller one to match. Subtracting each friend's own average from their row needs the averages as a column (shape 4×1), which <code>keepdims=True</code> keeps.</p>
+    <div class="run" data-space="numpy" data-pkgs="numpy"><textarea>row_means = ratings.mean(axis=1, keepdims=True)   # shape (4, 1): one average per friend
+print(row_means.shape)
+centred = ratings - row_means        # (4, 4) minus (4, 1): each row loses its own average
+print(centred.round(2))              # positive = liked more than usual. This is Week 2's mean-centering!</textarea></div>
+
+    <h3>Dot product and length: the heart of Week 1</h3>
+    <div class="run" data-space="numpy" data-pkgs="numpy"><textarea>aarav, zoya = ratings[0], ratings[3]          # two rows (vectors)
+dot = np.dot(aarav, zoya)                     # 5*3 + 4*2 + 1*1 + 1*1 = 25
+length_a = np.linalg.norm(aarav)              # square root of the sum of squares
+length_z = np.linalg.norm(zoya)
+print(dot, round(dot / (length_a * length_z), 3))   # 25 0.984: the cosine similarity</textarea></div>
+
+    <h3>Slices of arrays are views, not copies</h3>
+    <p>This is the opposite of lists. A list slice is a new list; an array slice <b>shares memory</b> with the original. Use <code>.copy()</code> when you want independence. (Tab 5, example "NumPy view", shows the picture.)</p>
+    <div class="run" data-space="numpy" data-pkgs="numpy"><textarea>a = np.array([1, 2, 3, 4])           # an array
+b = a[1:3]                           # a VIEW onto positions 1 and 2 of a
+b[0] = 99                            # write through the view
+print(a)                             # [ 1 99  3  4]: a changed!
+c = a[1:3].copy()                    # an independent copy
+c[0] = -1
+print(a)                             # [ 1 99  3  4]: unchanged this time
+x = np.array([1, 2, 3])              # an INTEGER array
+x[0] = 2.9                           # a float squeezed into an int array...
+print(x)                             # [2 2 3]: ...gets chopped silently</textarea></div>
+
+    <h3>Random numbers you can reproduce</h3>
+    <div class="run" data-space="numpy" data-pkgs="numpy"><textarea>rng = np.random.default_rng(seed=7)   # a random generator with a fixed seed
+print(rng.integers(1, 6, size=5))     # 5 random ratings from 1 to 5; the same every run
+print(rng.normal(0, 1, size=3).round(2))   # 3 numbers from a bell curve</textarea></div>
+
+    <h3>Predict the output <span class="score" data-score="numpy">0 / 0</span></h3>
+    <div class="pqs" data-group="numpy">
+      <div class="pq" data-out="[1, 2, 1, 2] [2 4]"><pre>import numpy as np
+print([1, 2] * 2, np.array([1, 2]) * 2)</pre><div class="opts"><button data-ok>[1, 2, 1, 2] [2 4]</button><button>[2, 4] [2 4]</button><button>[1, 2, 1, 2] [1 2 1 2]</button><button>Error</button></div><div class="why">Lists repeat, arrays multiply each element.</div></div>
+      <div class="pq" data-out="(2, 3) [5 7 9]"><pre>import numpy as np
+a = np.array([[1, 2, 3], [4, 5, 6]])
+print(a.shape, a.sum(axis=0))</pre><div class="opts"><button>(3, 2) [6 15]</button><button data-ok>(2, 3) [5 7 9]</button><button>(2, 3) [6 15]</button><button>(6,) 21</button></div><div class="why"><code>axis=0</code> collapses the rows, leaving one total per column.</div></div>
+      <div class="pq" data-out="[5 4]"><pre>import numpy as np
+a = np.array([5, 1, 4])
+print(a[a &gt; 2])</pre><div class="opts"><button>[True False True]</button><button data-ok>[5 4]</button><button>[0 2]</button><button>Error</button></div><div class="why">A mask keeps the elements where the condition is True.</div></div>
+      <div class="pq" data-out="[ 1 99  3  4]"><pre>import numpy as np
+a = np.array([1, 2, 3, 4])
+b = a[1:3]
+b[0] = 99
+print(a)</pre><div class="opts"><button>[1 2 3 4]</button><button data-ok>[ 1 99  3  4]</button><button>[99  3]</button><button>Error</button></div><div class="why">Array slices are views that share memory with <code>a</code>.</div></div>
+      <div class="pq" data-out="32"><pre>import numpy as np
+print(np.dot([1, 2, 3], [4, 5, 6]))</pre><div class="opts"><button>[4 10 18]</button><button data-ok>32</button><button>21</button><button>Error</button></div><div class="why">1×4 + 2×5 + 3×6 = 32.</div></div>
+      <div class="pq" data-out="[2 2 3]"><pre>import numpy as np
+x = np.array([1, 2, 3])
+x[0] = 2.9
+print(x)</pre><div class="opts"><button>[2.9 2.  3. ]</button><button data-ok>[2 2 3]</button><button>[3 2 3]</button><button>Error</button></div><div class="why">The array's type is int, so 2.9 is chopped to 2 without any warning.</div></div>
+      <div class="pq" data-out="[[0 0]&#10; [2 2]]"><pre>import numpy as np
+m = np.array([[1, 2], [3, 4]])
+print(m - np.array([1, 2]))</pre><div class="opts"><button data-ok>[[0 0] [2 2]]</button><button>[[0 1] [1 2]]</button><button>Error</button><button>[[0 0] [3 4]]</button></div><div class="why">The row <code>[1, 2]</code> is stretched down to every row (broadcasting).</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. PANDAS ============ -->
+<section role="tabpanel" id="t-pandas" class="band">
+  <div class="read">
+    <h2>pandas: tables in Python</h2>
+    <p>A <b>DataFrame</b> is a table with named columns, like a spreadsheet. Each column is a <b>Series</b>. MovieLens, our Week 1 dataset, arrives as tables, so this is the tool you will use most.</p>
+    <div class="run" data-space="pandas" data-pkgs="pandas"><textarea>import pandas as pd                          # everyone imports it as pd
+
+ratings = pd.DataFrame({                     # build a table from a dict of columns
+    "friend": ["Aarav", "Aarav", "Meera", "Meera", "Kabir", "Kabir", "Zoya", "Zoya"],
+    "movie":  ["3 Idiots", "Interstellar", "3 Idiots", "Dangal",
+               "Interstellar", "Inception", "3 Idiots", "Inception"],
+    "rating": [5, 1, 4, 5, 5, 4, 3, 1],
+})
+print(ratings.shape)                         # (8, 3): 8 rows, 3 columns
+ratings.head()                               # the last line's value is shown as a table</textarea></div>
+
+    <h3>Selecting and filtering</h3>
+    <div class="scroll"><table>
+      <tr><th>Code</th><th>Gives</th></tr>
+      <tr><td><code>df["rating"]</code></td><td>One column (a Series)</td></tr>
+      <tr><td><code>df[["friend", "rating"]]</code></td><td>Several columns (note the double brackets)</td></tr>
+      <tr><td><code>df[df["rating"] &gt;= 4]</code></td><td>Rows where the condition is True</td></tr>
+      <tr><td><code>df[(df["rating"] &gt;= 4) &amp; (df["friend"] == "Meera")]</code></td><td>Two conditions: use <code>&amp;</code> and <code>|</code> with brackets, <b>not</b> <code>and</code> / <code>or</code></td></tr>
+      <tr><td><code>df.loc[0, "movie"]</code> / <code>df.iloc[0, 1]</code></td><td>One cell by label / by position</td></tr>
+    </table></div>
+    <div class="run" data-space="pandas" data-pkgs="pandas"><textarea>print(ratings["rating"].mean())                        # 3.5: average of one column
+loved = ratings[ratings["rating"] >= 4]                # keep only rows with rating 4 or 5
+print(loved)
+meera_loved = ratings[(ratings["rating"] >= 4) & (ratings["friend"] == "Meera")]
+print(len(meera_loved))                                # 2
+ratings["liked"] = ratings["rating"] >= 4              # a new column computed from another
+ratings.sort_values("rating", ascending=False).head(3) # top 3 rows by rating</textarea></div>
+
+    <h3><code>groupby</code>: split, apply, combine</h3>
+    <p>"Split the table into groups, compute something for each group, put the answers together." This is exactly the "most popular" recommender of Week 1. Play with it:</p>
+    <div class="widget">
+      <div class="row"><label>group by <select id="gbCol"><option value="movie">movie</option><option value="friend">friend</option></select></label><label>then take the <select id="gbAgg"><option value="mean">mean</option><option value="count">count</option><option value="max">max</option><option value="min">min</option></select> of rating</label></div>
+      <div class="cols" style="gap:16px"><div class="scroll"><table class="gtab" id="gbIn"></table></div><div><table class="gtab" id="gbOut"></table><div class="wres" id="gbCode"></div></div></div>
+    </div>
+    <div class="run" data-space="pandas" data-pkgs="pandas"><textarea>per_movie = ratings.groupby("movie")["rating"].agg(["mean", "count"])   # one row per movie
+per_movie.sort_values("mean", ascending=False)       # Dangal tops with only ONE rating. Fair? Week 1 fixes this</textarea></div>
+
+    <h3>Joining tables with <code>merge</code></h3>
+    <div class="run" data-space="pandas" data-pkgs="pandas"><textarea>movies = pd.DataFrame({                              # a second table with movie details
+    "movie": ["3 Idiots", "Dangal", "Interstellar", "Inception"],
+    "genre": ["comedy", "drama", "sci-fi", "sci-fi"],
+})
+full = pd.merge(ratings, movies, on="movie")         # match rows on the shared "movie" column
+print(full.groupby("genre")["rating"].mean())        # average rating per genre
+full.pivot_table(index="friend", columns="movie", values="rating")   # long table -> grid. NaN = not rated</textarea></div>
+    <p>That grid full of <code>NaN</code> (missing values) is the whole problem of recommender systems: <b>filling in the blanks</b>.</p>
+
+    <h3>Reading a CSV file</h3>
+    <div class="run" data-space="pandas" data-pkgs="pandas"><textarea>import io                                            # lets us treat text as a file
+csv_text = """movie,minutes
+3 Idiots,170
+Dangal,161
+Inception,148
+"""
+lengths = pd.read_csv(io.StringIO(csv_text))         # with a real file: pd.read_csv("ratings.csv")
+print(lengths.dtypes)                                # pandas guesses each column's type
+lengths</textarea></div>
+
+    <h3>Same trap as lists: <code>df2 = df</code> is not a copy</h3>
+    <div class="run" data-space="pandas" data-pkgs="pandas"><textarea>backup = ratings                  # NOT a backup: a second label on the same table
+backup["rating"] = 0              # change the table through backup
+print(ratings["rating"].sum())    # 0: the "original" changed too
+# Use ratings.copy() whenever you want a real, independent copy</textarea></div>
+
+    <h3>Predict the output <span class="score" data-score="pandas">0 / 0</span></h3>
+    <div class="pqs" data-group="pandas">
+      <div class="pq" data-out="4.5"><pre>import pandas as pd
+df = pd.DataFrame({"movie": ["A", "B", "A"],
+                   "rating": [4, 2, 5]})
+print(df.groupby("movie")["rating"].mean()["A"])</pre><div class="opts"><button>4</button><button data-ok>4.5</button><button>3.67</button><button>Error</button></div><div class="why">Group A holds 4 and 5, so its mean is 4.5.</div></div>
+      <div class="pq" data-out="(2, 2)"><pre>import pandas as pd
+df = pd.DataFrame({"movie": ["A", "B", "A"],
+                   "rating": [4, 2, 5]})
+print(df[df["rating"] &gt; 3].shape)</pre><div class="opts"><button>(2,)</button><button data-ok>(2, 2)</button><button>(3, 2)</button><button>(1, 2)</button></div><div class="why">Two rows pass the filter, and both columns are kept.</div></div>
+      <div class="pq" data-out="0"><pre>import pandas as pd
+df = pd.DataFrame({"rating": [4, 2, 5]})
+df2 = df
+df2["rating"] = 0
+print(df["rating"].sum())</pre><div class="opts"><button>11</button><button data-ok>0</button><button>Error</button><button>NaN</button></div><div class="why"><code>df2 = df</code> is a second label on one table.</div></div>
+      <div class="pq" data-out="Error:ValueError"><pre>import pandas as pd
+df = pd.DataFrame({"movie": ["A", "B"],
+                   "rating": [4, 2]})
+print(df[(df.rating &gt; 3) and (df.movie == "A")])</pre><div class="opts"><button>One row: A 4</button><button data-ok>ValueError</button><button>Empty table</button><button>True</button></div><div class="why"><code>and</code> wants one True/False, but gets a whole column. Use <code>&amp;</code>.</div></div>
+      <div class="pq" data-out="4.0"><pre>import pandas as pd
+s = pd.Series([5, None, 3])
+print(s.mean())</pre><div class="opts"><button>2.67</button><button data-ok>4.0</button><button>NaN</button><button>Error</button></div><div class="why">pandas skips missing values (<code>NaN</code>) when averaging.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. MATPLOTLIB ============ -->
+<section role="tabpanel" id="t-plot" class="band">
+  <div class="read">
+    <h2>matplotlib: turning numbers into pictures</h2>
+    <p>A <b>Figure</b> is the whole picture. It holds one or more <b>Axes</b>: the actual plots, each with an x-axis, a y-axis and a title. The cleanest style is to ask for both up front with <code>fig, ax = plt.subplots()</code>, then draw on <code>ax</code>.</p>
+    <svg viewBox="0 0 520 250" style="max-width:520px;width:100%" role="img" aria-label="Anatomy of a matplotlib figure">
+      <rect x="10" y="10" width="500" height="230" rx="10" fill="none" stroke="currentColor" stroke-dasharray="6 4"/>
+      <text x="20" y="32" fill="currentColor" font-family="Source Sans 3" font-size="15" font-weight="600">Figure (fig)</text>
+      <rect x="70" y="50" width="300" height="150" fill="color-mix(in srgb,#ffcf3a 18%,transparent)" stroke="#c8102e" stroke-width="2"/>
+      <text x="80" y="70" fill="#c8102e" font-family="Source Sans 3" font-size="14" font-weight="600">Axes (ax)</text>
+      <rect x="120" y="140" width="40" height="60" fill="#c8102e"/><rect x="180" y="110" width="40" height="90" fill="#c8102e"/><rect x="240" y="160" width="40" height="40" fill="#c8102e"/><rect x="300" y="90" width="40" height="110" fill="#c8102e"/>
+      <text x="220" y="225" text-anchor="middle" fill="currentColor" font-family="Source Sans 3" font-size="14">ax.set_xlabel("Movie")</text>
+      <text x="40" y="125" text-anchor="middle" fill="currentColor" font-family="Source Sans 3" font-size="14" transform="rotate(-90 40 125)">ax.set_ylabel(...)</text>
+      <text x="220" y="45" text-anchor="middle" fill="currentColor" font-family="Source Sans 3" font-size="14">ax.set_title("Average rating")</text>
+      <text x="385" y="110" fill="currentColor" font-family="Source Sans 3" font-size="14">ax.bar(x, heights)</text>
+      <text x="385" y="135" fill="currentColor" font-family="Source Sans 3" font-size="14">draws the bars</text>
+    </svg>
+    <div class="run" data-space="plot" data-pkgs="matplotlib numpy"><textarea>import matplotlib.pyplot as plt                 # everyone imports it as plt
+movies = ["3 Idiots", "Dangal", "Interstellar", "Inception"]
+averages = [3.25, 3.0, 2.0, 2.0]                # average rating per movie
+
+fig, ax = plt.subplots(figsize=(6, 3.5))        # one figure with one plot (axes)
+ax.bar(movies, averages, color="#c8102e")       # a bar chart
+ax.set_xlabel("Movie")                          # ALWAYS label your axes
+ax.set_ylabel("Average rating")
+ax.set_title("Which movie do the friends like most?")
+ax.set_ylim(0, 5)                               # ratings go from 0 to 5
+plt.show()                                      # draw it</textarea></div>
+
+    <h3>Four charts you will use in this course</h3>
+    <div class="scroll"><table>
+      <tr><th>Question</th><th>Chart</th><th>Code</th></tr>
+      <tr><td>How do categories compare?</td><td>Bar</td><td><code>ax.bar(names, values)</code></td></tr>
+      <tr><td>How are values spread out?</td><td>Histogram</td><td><code>ax.hist(values, bins=...)</code></td></tr>
+      <tr><td>How does something change step by step?</td><td>Line</td><td><code>ax.plot(x, y, marker="o")</code></td></tr>
+      <tr><td>How do two quantities relate?</td><td>Scatter</td><td><code>ax.scatter(x, y)</code></td></tr>
+    </table></div>
+    <div class="run" data-space="plot" data-pkgs="matplotlib numpy"><textarea>import numpy as np
+rng = np.random.default_rng(1)                         # fixed seed: same picture every time
+all_ratings = rng.integers(1, 6, size=200)             # 200 fake ratings from 1 to 5
+running = np.cumsum(all_ratings) / np.arange(1, 201)   # running average after each rating
+
+fig, axes = plt.subplots(1, 3, figsize=(12, 3.4))      # 1 row, 3 plots side by side
+axes[0].hist(all_ratings, bins=np.arange(0.5, 6), edgecolor="black")   # one bar per rating value
+axes[0].set_title("Histogram: spread of ratings")
+axes[0].set_xlabel("Rating")                          # label the x-axis
+axes[0].set_ylabel("Count")                           # label the y-axis
+axes[1].plot(running)                                  # a line plot
+axes[1].set_title("Line: the average settles down")
+axes[1].set_xlabel("Ratings seen")                    # label the x-axis
+axes[1].set_ylabel("Running average")                 # label the y-axis
+comedy = [4.5, 4.5, 1.0, 2.5]                          # each friend's comedy taste
+scifi = [1.0, 1.5, 4.5, 1.0]                           # each friend's sci-fi taste
+axes[2].scatter(comedy, scifi, s=80)                   # one dot per friend
+for name, x, y in zip(["Aarav", "Meera", "Kabir", "Zoya"], comedy, scifi):
+    axes[2].annotate(name, (x, y), textcoords="offset points", xytext=(6, 6))   # label each dot
+axes[2].set_title("Scatter: friends on a taste map")
+axes[2].set_xlabel("Comedy")                          # label the x-axis
+axes[2].set_ylabel("Sci-fi")                          # label the y-axis
+fig.tight_layout()                                     # stop titles from overlapping
+plt.show()</textarea></div>
+    <div class="note"><b>Notice the scatter plot.</b> Aarav, Meera and Zoya sit together and Kabir sits far away. Putting things on a map so that similar things are close is the <b>one idea</b> behind this whole project.</div>
+    <h3>Checklist for every chart you submit</h3>
+    <ul>
+      <li>A title that says what the chart shows.</li>
+      <li>Both axes labelled, with units if there are any.</li>
+      <li>A legend if there is more than one series (<code>ax.plot(..., label="Aarav")</code> then <code>ax.legend()</code>).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 10. TASK ============ -->
+<section role="tabpanel" id="t-task" class="band">
+  <div class="cols">
+    <div class="read">
+      <h2>Your Week 0 task: Movie Night Manager</h2>
+      <p>One Colab notebook that builds a small movie tracker step by step, using <b>your own ratings</b>. Every part has automatic checks: run them and you get a green ✅ or a hint. By the end you will have used every tool from this page on something that is yours.</p>
+      <p><a class="btn main" href="https://colab.research.google.com/github/SS3642/How-Machines-Know-and-Find-What-You-Like/blob/main/Week_0_Toolkit/week0_assignment.ipynb" target="_blank" rel="noopener">Open the assignment in Colab ↗</a></p>
+      <div class="scroll"><table>
+        <tr><th>Part</th><th>What you do</th><th>Time</th></tr>
+        <tr><td>0. Setup</td><td>Your roll number and your ratings of 8 movies</td><td>10 min</td></tr>
+        <tr><td>1. Predict, then run</td><td>Write your guess before running 6 tricky snippets, then explain any surprise</td><td>25 min</td></tr>
+        <tr><td>2. Functions</td><td>Write 4 small functions about ratings</td><td>25 min</td></tr>
+        <tr><td>3. Bug hunt</td><td>Fix 3 mutability bugs from tab 5</td><td>25 min</td></tr>
+        <tr><td>4. Classes</td><td><code>Movie</code> and <code>Watchlist</code> classes</td><td>25 min</td></tr>
+        <tr><td>5. NumPy</td><td>Find which friend's taste is closest to yours</td><td>20 min</td></tr>
+        <tr><td>6. pandas</td><td>Popularity table with a minimum number of ratings</td><td>20 min</td></tr>
+        <tr><td>7. matplotlib</td><td>Two labelled charts</td><td>15 min</td></tr>
+        <tr><td>8. Reflection</td><td>Three short answers in your own words</td><td>10 min</td></tr>
+      </table></div>
+      <h3>How to submit</h3>
+      <ol>
+        <li>In Colab: <b>File &gt; Save a copy in Drive</b>, then work in your copy.</li>
+        <li>Run the final cell; it shows how many checks you passed.</li>
+        <li><b>File &gt; Download &gt; .ipynb</b> and submit it through the form shared on the group, by the date announced there.</li>
+      </ol>
+      <h3>About AI tools</h3>
+      <p>You may use AI to understand an error message. Your <b>predictions, explanations and reflections must be your own</b>, and you should be able to explain any line you submit in a short call with a mentor. Everyone gets different numbers (your roll number and ratings decide them), so copying will not match.</p>
+    </div>
+    <div class="card">
+      <h3>Before you start, can you...</h3>
+      <div class="checks" id="ready">
+        <label><input type="checkbox"> explain the difference between <code>/</code> and <code>//</code>?</label>
+        <label><input type="checkbox"> slice a string and a list, including with a negative step?</label>
+        <label><input type="checkbox"> write a function with a default parameter, and call it with a keyword?</label>
+        <label><input type="checkbox"> say why <code>b = a</code> then <code>b.append(4)</code> changes <code>a</code>, and fix it?</label>
+        <label><input type="checkbox"> name two places where Python and C++ behave differently?</label>
+        <label><input type="checkbox"> write a class with <code>__init__</code> and one method?</label>
+        <label><input type="checkbox"> use <code>axis=0</code> vs <code>axis=1</code> correctly?</label>
+        <label><input type="checkbox"> use <code>groupby</code> to get an average per group?</label>
+        <label><input type="checkbox"> make a chart with a title and both axis labels?</label>
+      </div>
+      <p id="readyMsg" class="sample"></p>
+      <p><b>Predict score:</b> <span class="score" id="totalScore2">0 / 0</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script type="text/plain" id="harness">
+import sys, io, ast, os, traceback, base64, warnings
+os.environ["MPLBACKEND"] = "Agg"
+warnings.filterwarnings("ignore")
+_spaces = {}
+
+def _run(code, space):
+    ns = _spaces.setdefault(space, {"__name__": "__main__"})
+    buf = io.StringIO()
+    old = (sys.stdout, sys.stderr)
+    sys.stdout = sys.stderr = buf
+    result = None
+    error = None
+    try:
+        tree = ast.parse(code, "<cell>", "exec")
+        last = None
+        if tree.body and isinstance(tree.body[-1], ast.Expr):
+            last = ast.Expression(tree.body.pop().value)
+        exec(compile(tree, "<cell>", "exec"), ns)
+        if last is not None:
+            val = eval(compile(last, "<cell>", "eval"), ns)
+            if val is not None:
+                result = repr(val)
+    except BaseException as e:
+        line = None
+        if isinstance(e, SyntaxError):
+            line = e.lineno
+        else:
+            for f in traceback.extract_tb(e.__traceback__):
+                if f.filename == "<cell>":
+                    line = f.lineno
+        error = [type(e).__name__, str(e), line]
+    finally:
+        sys.stdout, sys.stderr = old
+    figs = []
+    plt = sys.modules.get("matplotlib.pyplot")
+    if plt is not None:
+        for n in plt.get_fignums():
+            b = io.BytesIO()
+            plt.figure(n).savefig(b, format="png", dpi=100, bbox_inches="tight")
+            figs.append(base64.b64encode(b.getvalue()).decode())
+        plt.close("all")
+    return [buf.getvalue(), result, error, figs]
+
+def _reset(space):
+    _spaces.pop(space, None)
+</script>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------------- tabs ---------------- */
+const tabs = [["t-start","1. Start here"],["t-basics","2. Python basics"],["t-coll","3. Lists, tuples, dicts"],["t-flow","4. Loops and functions"],["t-names","5. Names vs boxes ⭐"],["t-class","6. Classes"],["t-numpy","7. NumPy"],["t-pandas","8. pandas"],["t-plot","9. matplotlib"],["t-task","10. Your task"]];
+const tl = $("tabs");
+tl.innerHTML = tabs.map(t => `<button role="tab" id="b-${t[0]}" aria-controls="${t[0]}">${t[1]}</button>`).join("");
+const MINS = ["5 min", "45 min", "45 min", "45 min", "45 min", "30 min", "40 min", "40 min", "20 min", "2 to 3 h"];
+tabs.forEach((t, i) => {
+  const sec = $(t[0]);
+  const eb = document.createElement("div"); eb.className = "eyebrow";
+  eb.innerHTML = `<b>Step ${i + 1} of ${tabs.length}</b><span>${MINS[i]}</span>`;
+  (sec.querySelector(".read") || sec.querySelector(".cols") || sec).prepend(eb);
+  const nav = document.createElement("div"); nav.className = "secnav";
+  if(i > 0) nav.innerHTML += `<button data-go="${tabs[i - 1][0]}"><small>Back</small>← ${tabs[i - 1][1].replace(/^\d+\. /, "")}</button>`;
+  if(i < tabs.length - 1) nav.innerHTML += `<button class="nx" data-go="${tabs[i + 1][0]}"><small>Next</small>${tabs[i + 1][1].replace(/^\d+\. /, "")} →</button>`;
+  sec.appendChild(nav);
+});
+function go(id){ try { history.replaceState(null, "", "#" + id.slice(2)); } catch(err) {} show(id); const n = document.querySelector("nav"); window.scrollTo({top: n.offsetTop + 1, behavior: "smooth"}); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b) go(b.dataset.go); });
+const seen = new Set((store.get("w0seen") || "").split(",").filter(Boolean));
+function markSeen(id){
+  seen.add(id); store.set("w0seen", [...seen].join(","));
+  tabs.forEach(t => $("b-" + t[0]).classList.toggle("seen", seen.has(t[0])));
+  document.querySelectorAll(".frame").forEach(f => f.classList.toggle("seen", seen.has(f.dataset.go)));
+  const pct = Math.round(100 * seen.size / tabs.length);
+  $("progFill").style.width = pct + "%"; $("navFill").style.width = pct + "%";
+  $("progText").textContent = `${seen.size} of ${tabs.length} steps visited`;
+}
+function show(id){
+  if(!tabs.some(t => t[0] === id)) id = tabs[0][0];
+  tabs.forEach(t => { $(t[0]).classList.toggle("on", t[0] === id); $("b-" + t[0]).setAttribute("aria-selected", t[0] === id); });
+  markSeen(id);
+  document.querySelectorAll("#" + id + " .viz").forEach(v => v._viz && v._viz.draw());
+  document.querySelectorAll("#" + id + " .run textarea").forEach(fit);
+}
+tl.addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; const id = b.id.slice(2); try { history.replaceState(null, "", "#" + id.slice(2)); } catch(err) {} show(id); });
+tl.addEventListener("keydown", e => { if(e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const bs = [...tl.querySelectorAll("button")]; let i = bs.findIndex(b => b.getAttribute("aria-selected") === "true"); i = (i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length; bs[i].focus(); bs[i].click(); });
+
+/* ---------------- run cells (Pyodide) ---------------- */
+const PYO = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+let pyPromise = null; const loadedPkgs = new Set();
+function loadScript(src){ return new Promise((ok, bad) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => bad(new Error("Could not download Python. Check your internet connection.")); document.head.appendChild(s); }); }
+function getPy(status){
+  if(!pyPromise){
+    pyPromise = (async () => {
+      if(typeof WebAssembly !== "object") throw new Error("NOWASM");
+      status("Downloading Python (first run only, 10 to 30 seconds)...");
+      await loadScript(PYO + "pyodide.js");
+      const start = loadPyodide({indexURL: PYO});
+      const timeout = new Promise((ok, bad) => setTimeout(() => bad(new Error("TIMEOUT")), 90000));
+      const py = await Promise.race([start, timeout]);
+      py.runPython($("harness").textContent);
+      return py;
+    })();
+    pyPromise.catch(() => { pyPromise = null; });
+  }
+  return pyPromise;
+}
+const HINTS = {
+  NameError: "You used a name Python has not seen yet. Check the spelling (Python is case sensitive), or run the cell above that creates it first.",
+  TypeError: "You used a value of the wrong type for this operation, for example text + number, or called a function with the wrong number of arguments.",
+  IndexError: "You asked for a position that does not exist. Remember positions start at 0, so the last one is len(x) - 1.",
+  KeyError: "That key is not in the dictionary (or column not in the table). Check spelling, or use .get().",
+  ValueError: "The type is right but the value is not, for example int(\"abc\").",
+  SyntaxError: "Python could not read this line. Look for a missing bracket, quote or colon.",
+  IndentationError: "The spaces at the start of a line are wrong. Lines inside the same block need the same indentation (4 spaces).",
+  UnboundLocalError: "This function assigns to the name somewhere, so the name is local everywhere in it, but you used it before giving it a value. See the Scope section in tab 4.",
+  AttributeError: "This object does not have that method or attribute. Check the spelling, or check its type with type(x).",
+  ZeroDivisionError: "You divided by zero. Check for empty lists before averaging.",
+  ModuleNotFoundError: "That module is not available here. In Colab you can install it with !pip install name."
+};
+function fit(t){ t.style.height = "auto"; t.style.height = (t.scrollHeight + 4) + "px"; }
+document.querySelectorAll(".run").forEach((cell, n) => {
+  const ta = cell.querySelector("textarea");
+  const original = ta.value;
+  ta.spellcheck = false; ta.setAttribute("aria-label", "Python code, editable");
+  const bar = document.createElement("div"); bar.className = "bar";
+  bar.innerHTML = `<span class="lbl">Python</span><button class="btn" data-act="reset">Reset</button><button class="btn main" data-act="run">▶ Run</button>`;
+  const out = document.createElement("div"); out.className = "out"; out.setAttribute("aria-live", "polite");
+  cell.prepend(bar); cell.append(out);
+  const space = cell.dataset.space || "main";
+  const pkgs = (cell.dataset.pkgs || "").split(/\s+/).filter(Boolean);
+  const status = m => { out.classList.add("show"); out.innerHTML = `<span class="sys">${esc(m)}</span>`; };
+  async function run(){
+    const btn = bar.querySelector("[data-act=run]"); btn.disabled = true;
+    try{
+      const py = await getPy(status);
+      const need = pkgs.filter(p => !loadedPkgs.has(p));
+      if(need.length){ status("Loading " + need.join(", ") + " (first time only)..."); await py.loadPackage(need); need.forEach(p => loadedPkgs.add(p)); }
+      status("Running...");
+      const proxy = py.globals.get("_run")(ta.value, space);
+      const [stdout, result, error, figs] = proxy.toJs(); proxy.destroy();
+      let h = "";
+      if(stdout) h += esc(stdout);
+      if(result !== undefined && result !== null) h += `<span class="res">${esc(result)}</span>\n`;
+      if(error){
+        const [name, msg, line] = error;
+        h += `<span class="err">${esc(name)}${line ? " (line " + line + ")" : ""}: ${esc(msg)}</span>`;
+        if(HINTS[name]) h += `<span class="hint">💡 ${esc(HINTS[name])}</span>`;
+      }
+      (figs || []).forEach(f => { h += `<img alt="Chart produced by this cell" src="data:image/png;base64,${f}">`; });
+      if(!h) h = `<span class="sys">(ran with no output)</span>`;
+      out.classList.add("show"); out.innerHTML = h;
+    }catch(e){
+      const live = "https://ss3642.github.io/How-Machines-Know-and-Find-What-You-Like/Week_0_Toolkit/reading.html";
+      out.classList.add("show");
+      out.innerHTML = `<span class="err">Python could not start in this window.</span><span class="hint">💡 Some preview windows and app viewers block the technology this page uses to run Python (WebAssembly). Open the page in a normal browser tab instead: <a href="${live}" target="_blank" rel="noopener" style="color:#ffcf3a">${live}</a>. You can also paste this code into Google Colab.</span><span class="sys">(details: ${esc(e.message || e)})</span>`;
+    }
+    btn.disabled = false;
+  }
+  bar.addEventListener("click", e => {
+    const a = e.target.closest("button"); if(!a) return;
+    if(a.dataset.act === "run") run();
+    else { ta.value = original; fit(ta); out.classList.remove("show"); }
+  });
+  ta.addEventListener("keydown", e => {
+    if(e.key === "Enter" && (e.shiftKey || e.ctrlKey || e.metaKey)){ e.preventDefault(); run(); }
+    else if(e.key === "Tab" && !e.shiftKey){ e.preventDefault(); const s = ta.selectionStart; ta.setRangeText("    ", s, ta.selectionEnd, "end"); }
+  });
+  ta.addEventListener("input", () => fit(ta));
+});
+
+/* ---------------- predict cards ---------------- */
+function updateScores(){
+  let tr = 0, tt = 0;
+  document.querySelectorAll(".pqs").forEach(g => {
+    const cards = g.querySelectorAll(".pq"); const r = g.querySelectorAll(".pq.right").length;
+    tr += r; tt += cards.length;
+    const s = document.querySelector(`[data-score="${g.dataset.group}"]`); if(s) s.textContent = `${r} / ${cards.length}`;
+  });
+  ["totalScore", "totalScore2"].forEach(id => { $(id).textContent = `${tr} / ${tt}`; });
+}
+document.querySelectorAll(".pqs").forEach(g => {
+  g.querySelectorAll(".pq").forEach((card, i) => {
+    const key = "w0pq-" + g.dataset.group + "-" + i;
+    const opts = card.querySelector(".opts");
+    const bs = [...opts.children];
+    const k = (i * 3 + g.dataset.group.length) % bs.length;      /* stable shuffle so the answer is not always first */
+    bs.slice(k).concat(bs.slice(0, k)).forEach(b => opts.appendChild(b));
+    const q = document.createElement("div"); q.className = "q"; q.textContent = "What does this print?"; card.prepend(q);
+    function pick(b, save){
+      if(card.classList.contains("done")) return;
+      card.classList.add("done");
+      const ok = b.hasAttribute("data-ok");
+      card.classList.add(ok ? "right" : "wrong");
+      b.classList.add(ok ? "ok" : "no");
+      opts.querySelector("[data-ok]").classList.add("ok");
+      if(save) store.set(key, [...opts.children].indexOf(b));
+      updateScores();
+    }
+    opts.addEventListener("click", e => { const b = e.target.closest("button"); if(b) pick(b, true); });
+    const saved = store.get(key); if(saved !== null && opts.children[+saved]) pick(opts.children[+saved], false);
+  });
+});
+updateScores();
+
+/* ---------------- slice explorer ---------------- */
+function pyRange(len, a, b, c){
+  const step = c === "" ? 1 : parseInt(c, 10);
+  if(!step || isNaN(step)) return null;
+  const norm = (v, def, lo, hi) => { if(v === "") return def; let x = parseInt(v, 10); if(isNaN(x)) return NaN; if(x < 0) x += len; return Math.min(Math.max(x, lo), hi); };
+  let start, stop;
+  if(step > 0){ start = norm(a, 0, 0, len); stop = norm(b, len, 0, len); }
+  else { start = norm(a, len - 1, -1, len - 1); stop = norm(b, -1, -1, len - 1); if(b !== "" && parseInt(b, 10) < -len) stop = -1; }
+  if(isNaN(start) || isNaN(stop)) return null;
+  const idx = []; for(let i = start; step > 0 ? i < stop : i > stop; i += step) idx.push(i);
+  return {idx, step};
+}
+function drawSlice(){
+  const s = $("slS").value, a = $("sl1").value.trim(), b = $("sl2").value.trim(), c = $("sl3").value.trim();
+  const r = pyRange(s.length, a, b, c);
+  const picked = new Set(r ? r.idx : []);
+  $("slChars").innerHTML = [...s].map((ch, i) => `<span class="${picked.has(i) ? "pick" : ""}">${esc(ch === " " ? "␣" : ch)}<small>${i}</small></span>`).join("");
+  const expr = `s[${a}:${b}${c === "" ? "" : ":" + c}]`;
+  if(!r){ $("slOut").textContent = expr + "  ->  error: indexes must be whole numbers, and step cannot be 0"; return; }
+  $("slOut").textContent = `${expr}  ->  ${JSON.stringify(r.idx.map(i => s[i]).join("")).replace(/^"|"$/g, "'")}`;
+}
+["slS","sl1","sl2","sl3"].forEach(id => $(id).addEventListener("input", drawSlice)); drawSlice();
+
+/* ---------------- range explorer ---------------- */
+function drawRange(){
+  const a = parseInt($("rg1").value, 10), b = parseInt($("rg2").value, 10), c = $("rg3").value.trim() === "" ? 1 : parseInt($("rg3").value, 10);
+  if([a, b, c].some(isNaN) || c === 0){ $("rgOut").textContent = "Use whole numbers, and a step that is not 0."; return; }
+  const v = []; for(let i = a; c > 0 ? i < b : i > b; i += c){ v.push(i); if(v.length > 60) break; }
+  $("rgOut").textContent = `list(range(${a}, ${b}, ${c}))  ->  [${v.join(", ")}${v.length > 60 ? ", ..." : ""}]` + (v.length ? "" : "   (empty: you can never reach stop going this way)");
+}
+["rg1","rg2","rg3"].forEach(id => $(id).addEventListener("input", drawRange)); drawRange();
+
+/* ---------------- axis explorer ---------------- */
+const R = [[5,4,1,1],[4,5,1,2],[1,1,5,4],[3,2,1,1]], FN = ["Aarav","Meera","Kabir","Zoya"], MV = ["3 Idiots","Dangal","Inter.","Incep."];
+function drawAxis(mode){
+  let h = `<div class="grid5" style="grid-template-columns:5em repeat(4,auto)${mode === 1 ? " auto" : ""}"><span class="hd"></span>` + MV.map(m => `<span class="hd">${m}</span>`).join("") + (mode === 1 ? `<span class="hd">mean</span>` : "");
+  R.forEach((row, i) => { h += `<span class="hd">${FN[i]}</span>` + row.map(v => `<span class="${mode !== null ? "h" : ""}">${v}</span>`).join("") + (mode === 1 ? `<span>${(row.reduce((a, b) => a + b) / 4).toFixed(2)}</span>` : ""); });
+  if(mode === 0) h += `<span class="hd">mean</span>` + [0,1,2,3].map(j => `<span>${(R.reduce((s, r) => s + r[j], 0) / 4).toFixed(2)}</span>`).join("");
+  $("axGrid").innerHTML = h + "</div>";
+  const msg = {0: "axis=0 squashes DOWN the rows: one mean per column (per movie). Shape (4,)", 1: "axis=1 squashes ACROSS the columns: one mean per row (per friend). Shape (4,)", null: "Pick a button."};
+  if(mode === "all"){ $("axOut").textContent = "No axis: one number for the whole grid: " + (R.flat().reduce((a, b) => a + b) / 16).toFixed(3); return; }
+  $("axOut").textContent = msg[mode];
+}
+$("ax0").onclick = () => drawAxis(0); $("ax1").onclick = () => drawAxis(1); $("axn").onclick = () => drawAxis("all"); drawAxis(null);
+
+/* ---------------- groupby playground ---------------- */
+const GD = [["Aarav","3 Idiots",5],["Aarav","Interstellar",1],["Meera","3 Idiots",4],["Meera","Dangal",5],["Kabir","Interstellar",5],["Kabir","Inception",4],["Zoya","3 Idiots",3],["Zoya","Inception",1]];
+function drawGroup(){
+  const col = $("gbCol").value === "friend" ? 0 : 1, agg = $("gbAgg").value;
+  const keys = [...new Set(GD.map(r => r[col]))].sort();
+  $("gbIn").innerHTML = `<tr><th>friend</th><th>movie</th><th>rating</th></tr>` + GD.map(r => `<tr class="g${keys.indexOf(r[col]) % 4}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+  const f = {mean: v => { const m = v.reduce((a, b) => a + b) / v.length; return Number.isInteger(m) ? m.toFixed(1) : String(+m.toFixed(2)); }, count: v => v.length, max: v => Math.max(...v), min: v => Math.min(...v)};
+  $("gbOut").innerHTML = `<tr><th>${$("gbCol").value}</th><th>${agg}</th></tr>` + keys.map((k, i) => `<tr class="g${i % 4}"><td>${k}</td><td>${f[agg](GD.filter(r => r[col] === k).map(r => r[2]))}</td></tr>`).join("");
+  $("gbCode").textContent = `ratings.groupby("${$("gbCol").value}")["rating"].${agg}()`;
+}
+$("gbCol").onchange = drawGroup; $("gbAgg").onchange = drawGroup; drawGroup();
+
+/* ---------------- readiness checklist ---------------- */
+const rc = [...document.querySelectorAll("#ready input")];
+rc.forEach((c, i) => { c.checked = store.get("w0ready" + i) === "1"; c.onchange = () => { store.set("w0ready" + i, c.checked ? "1" : "0"); readyMsg(); }; });
+function readyMsg(){ const n = rc.filter(c => c.checked).length; $("readyMsg").textContent = n === rc.length ? "All ticked. You are ready for the task!" : `${n} of ${rc.length} ticked. Revisit the tabs for the rest.`; }
+readyMsg();
+
+/* ================= Memory visualiser ================= */
+/* Python state: fr = [[frameName, {name: objId}]], ob = {id: {t, v, hl, gone, shares, note}}.
+   A list cell is a number/string literal or {r: id} (a reference to another object).
+   C++ state: fr = [[frameName, [[name, type, value, hl]]]]; value can be a number, string, array, array of arrays, or "@name" for a reference. */
+const L = (v, extra) => Object.assign({t: "list", v}, extra || {});
+const S = (v, extra) => Object.assign({t: "str", v: [v]}, extra || {});
+const N = (v, extra) => Object.assign({t: "int", v: [v]}, extra || {});
+const G = (vars) => [["Global", vars]];
+const M = (vars) => [["main()", vars]];
+const SC = [
+ {id: "num", name: "Numbers", py: ["a = 5", "b = a", "b = b + 1", "print(a, b)"],
+  cpp: ["int a = 5;", "int b = a;", "b = b + 1;", "cout << a << \" \" << b;"],
+  steps: [
+   {l: 0, c: 0, py: {fr: G({a: "o1"}), ob: {o1: N(5)}}, cp: {fr: M([["a", "int", 5]])}, n: "Python makes an object 5 and sticks the label a on it. C++ makes a box called a and puts 5 inside."},
+   {l: 1, c: 1, py: {fr: G({a: "o1", b: "o1"}), ob: {o1: N(5)}}, cp: {fr: M([["a", "int", 5], ["b", "int", 5, 1]])}, n: "Python: b = a sticks a second label on the SAME object. C++: b = a copies 5 into a brand-new box."},
+   {l: 2, c: 2, py: {fr: G({a: "o1", b: "o2"}), ob: {o1: N(5), o2: N(6, {hl: 1})}}, cp: {fr: M([["a", "int", 5], ["b", "int", 6, 1]])}, n: "An int can never change (it is immutable), so Python builds a new object 6 and moves only the b label. a still points at 5."},
+   {l: 3, c: 3, py: {fr: G({a: "o1", b: "o2"}), ob: {o1: N(5), o2: N(6)}, out: "5 6"}, cp: {fr: M([["a", "int", 5], ["b", "int", 6]]), out: "5 6"}, n: "Same output in both. For immutable values (int, float, str, tuple) labels and boxes always agree. The fun starts with mutable objects: try the next example."}
+  ]},
+ {id: "alias", name: "List alias", py: ["a = [1, 2, 3]", "b = a", "b.append(4)", "print(a)"],
+  cpp: ["vector<int> a = {1, 2, 3};", "vector<int> b = a;", "b.push_back(4);", "print(a);"],
+  steps: [
+   {l: 0, c: 0, py: {fr: G({a: "o1"}), ob: {o1: L([1, 2, 3])}}, cp: {fr: M([["a", "vector<int>", [1, 2, 3]]])}, n: "One list object with the label a. In C++, a is a box that owns its three numbers."},
+   {l: 1, c: 1, py: {fr: G({a: "o1", b: "o1"}), ob: {o1: L([1, 2, 3])}}, cp: {fr: M([["a", "vector<int>", [1, 2, 3]], ["b", "vector<int>", [1, 2, 3], 1]])}, n: "Python: a second label on the same list. C++: a full copy of the vector in a second box."},
+   {l: 2, c: 2, py: {fr: G({a: "o1", b: "o1"}), ob: {o1: L([1, 2, 3, 4], {hl: 1})}}, cp: {fr: M([["a", "vector<int>", [1, 2, 3]], ["b", "vector<int>", [1, 2, 3, 4], 1]])}, n: "append CHANGES the list object. Both labels point at that one object..."},
+   {l: 3, c: 3, py: {fr: G({a: "o1", b: "o1"}), ob: {o1: L([1, 2, 3, 4])}, out: "[1, 2, 3, 4]"}, cp: {fr: M([["a", "vector<int>", [1, 2, 3]], ["b", "vector<int>", [1, 2, 3, 4]]]), out: "1 2 3"}, n: "...so a shows the 4 even though we only touched b. C++ prints 1 2 3 because b was a separate copy. Fix in Python: b = a.copy()."}
+  ]},
+ {id: "copy", name: "Real copy", py: ["a = [1, 2, 3]", "b = a.copy()   # or a[:] or list(a)", "b.append(4)", "print(a, b)"],
+  cpp: ["vector<int> a = {1, 2, 3};", "vector<int>& b = a;   // & = alias", "b.push_back(4);", "print(a);"],
+  steps: [
+   {l: 0, c: 0, py: {fr: G({a: "o1"}), ob: {o1: L([1, 2, 3])}}, cp: {fr: M([["a", "vector<int>", [1, 2, 3]]])}, n: "Now we flip it: Python asks for a copy, C++ asks for an alias."},
+   {l: 1, c: 1, py: {fr: G({a: "o1", b: "o2"}), ob: {o1: L([1, 2, 3]), o2: L([1, 2, 3], {hl: 1})}}, cp: {fr: M([["a", "vector<int>", [1, 2, 3]], ["b", "vector<int>&", "@a", 1]])}, n: "Python: .copy() builds a second list. C++: the & makes b another name for the box a, which is exactly what Python does by default."},
+   {l: 2, c: 2, py: {fr: G({a: "o1", b: "o2"}), ob: {o1: L([1, 2, 3]), o2: L([1, 2, 3, 4], {hl: 1})}}, cp: {fr: M([["a", "vector<int>", [1, 2, 3, 4], 1], ["b", "vector<int>&", "@a"]])}, n: "Python changes only the copy. C++ changes a, because b IS a."},
+   {l: 3, c: 3, py: {fr: G({a: "o1", b: "o2"}), ob: {o1: L([1, 2, 3]), o2: L([1, 2, 3, 4])}, out: "[1, 2, 3] [1, 2, 3, 4]"}, cp: {fr: M([["a", "vector<int>", [1, 2, 3, 4]], ["b", "vector<int>&", "@a"]]), out: "1 2 3 4"}, n: "Rule of thumb: C++ copies unless you write &. Python shares unless you write .copy()."}
+  ]},
+ {id: "plus", name: "+ vs +=", py: ["a = [1, 2]", "b = a", "a = a + [3]", "print(a, b)", "a = [1, 2]", "b = a", "a += [3]", "print(a, b)"], cpp: null,
+  cppNote: "C++ vectors have no + operator, and b = a would copy anyway. This one is a pure Python subtlety.",
+  steps: [
+   {l: 0, py: {fr: G({a: "o1"}), ob: {o1: L([1, 2])}}, n: "A list with the label a."},
+   {l: 1, py: {fr: G({a: "o1", b: "o1"}), ob: {o1: L([1, 2])}}, n: "b is a second label on it."},
+   {l: 2, py: {fr: G({a: "o2", b: "o1"}), ob: {o1: L([1, 2]), o2: L([1, 2, 3], {hl: 1})}}, n: "a + [3] BUILDS A NEW list. Then a = moves only the a label to it. b stays on the old list."},
+   {l: 3, py: {fr: G({a: "o2", b: "o1"}), ob: {o1: L([1, 2]), o2: L([1, 2, 3])}, out: "[1, 2, 3] [1, 2]"}, n: "So b did not change."},
+   {l: 4, py: {fr: G({a: "o3", b: "o1"}), ob: {o1: L([1, 2]), o2: L([1, 2, 3], {gone: 1}), o3: L([1, 2], {hl: 1})}, out: "[1, 2, 3] [1, 2]"}, n: "Start again with a fresh list. The [1, 2, 3] list has no labels left, so Python frees its memory (garbage collection)."},
+   {l: 5, py: {fr: G({a: "o3", b: "o3"}), ob: {o1: L([1, 2], {gone: 1}), o3: L([1, 2])}, out: "[1, 2, 3] [1, 2]"}, n: "b moves to the new list too, and the very first list is now unlabelled."},
+   {l: 6, py: {fr: G({a: "o3", b: "o3"}), ob: {o3: L([1, 2, 3], {hl: 1})}, out: "[1, 2, 3] [1, 2]"}, n: "For lists, += changes the object IN PLACE (it is .extend). No new list is made."},
+   {l: 7, py: {fr: G({a: "o3", b: "o3"}), ob: {o3: L([1, 2, 3])}, out: "[1, 2, 3] [1, 2]\n[1, 2, 3] [1, 2, 3]"}, n: "This time b sees the 3. Lesson: x = x + y and x += y are NOT always the same in Python."}
+  ]},
+ {id: "str", name: "Strings", py: ['s = "hello"', "t = s", 's[0] = "j"', 's = "j" + s[1:]', "print(s, t)"],
+  cpp: ['string s = "hello";', "string t = s;", "s[0] = 'j';", "// nothing to do", 'cout << s << " " << t;'],
+  steps: [
+   {l: 0, c: 0, py: {fr: G({s: "o1"}), ob: {o1: S("hello")}}, cp: {fr: M([["s", "string", '"hello"']])}, n: "A string object with label s; a string box in C++."},
+   {l: 1, c: 1, py: {fr: G({s: "o1", t: "o1"}), ob: {o1: S("hello")}}, cp: {fr: M([["s", "string", '"hello"'], ["t", "string", '"hello"', 1]])}, n: "Python: two labels, one string. C++: two separate strings."},
+   {l: 2, c: 2, py: {fr: G({s: "o1", t: "o1"}), ob: {o1: S("hello")}, err: "TypeError: 'str' object does not support item assignment"}, cp: {fr: M([["s", "string", '"jello"', 1], ["t", "string", '"hello"']])}, n: "C++ strings are mutable, so this works. Python strings are immutable: this line is an error."},
+   {l: 3, c: 3, py: {fr: G({s: "o2", t: "o1"}), ob: {o1: S("hello"), o2: S("jello", {hl: 1})}}, cp: {fr: M([["s", "string", '"jello"'], ["t", "string", '"hello"']])}, n: "In Python you build a NEW string and move the s label. t still points at \"hello\", so sharing an immutable object is always safe."},
+   {l: 4, c: 4, py: {fr: G({s: "o2", t: "o1"}), ob: {o1: S("hello"), o2: S("jello")}, out: "jello hello"}, cp: {fr: M([["s", "string", '"jello"'], ["t", "string", '"hello"']]), out: "jello hello"}, n: "Same final answer, reached in two different ways."}
+  ]},
+ {id: "func", name: "Functions", py: ["def add_rating(r):", "    r.append(5)", "", "def reset(r):", "    r = []", "", "ratings = [4, 3]", "add_rating(ratings)", "reset(ratings)", "print(ratings)"],
+  cpp: ["void add_rating(vector<int> r) {   // copy", "    r.push_back(5);", "}", "void reset(vector<int>& r) {  // alias", "    r = {};", "}", "vector<int> ratings = {4, 3};", "add_rating(ratings);", "reset(ratings);", "print(ratings);"],
+  steps: [
+   {l: 6, c: 6, py: {fr: G({ratings: "o1"}), ob: {o1: L([4, 3])}}, cp: {fr: M([["ratings", "vector<int>", [4, 3]]])}, n: "A list of ratings. (The two def lines above just create the functions.)"},
+   {l: 7, c: 7, py: {fr: [["Global", {ratings: "o1"}], ["add_rating()", {r: "o1"}]], ob: {o1: L([4, 3])}}, cp: {fr: [["main()", [["ratings", "vector<int>", [4, 3]]]], ["add_rating()", [["r", "vector<int>", [4, 3], 1]]]]}, n: "Calling add_rating: Python sticks the parameter label r on the caller's list. C++ (no &) copies the vector into r."},
+   {l: 1, c: 1, py: {fr: [["Global", {ratings: "o1"}], ["add_rating()", {r: "o1"}]], ob: {o1: L([4, 3, 5], {hl: 1})}}, cp: {fr: [["main()", [["ratings", "vector<int>", [4, 3]]]], ["add_rating()", [["r", "vector<int>", [4, 3, 5], 1]]]]}, n: "Python appends to THE list. C++ appends to its private copy."},
+   {l: 7, c: 7, py: {fr: G({ratings: "o1"}), ob: {o1: L([4, 3, 5])}}, cp: {fr: M([["ratings", "vector<int>", [4, 3]]])}, n: "The function ends and its labels disappear. Python's change stays; C++'s copy is thrown away."},
+   {l: 8, c: 8, py: {fr: [["Global", {ratings: "o1"}], ["reset()", {r: "o1"}]], ob: {o1: L([4, 3, 5])}}, cp: {fr: [["main()", [["ratings", "vector<int>", [4, 3]]]], ["reset()", [["r", "vector<int>&", "@ratings", 1]]]]}, n: "Calling reset. In C++ this parameter has &, so r is another name for ratings."},
+   {l: 4, c: 4, py: {fr: [["Global", {ratings: "o1"}], ["reset()", {r: "o2"}]], ob: {o1: L([4, 3, 5]), o2: L([], {hl: 1})}}, cp: {fr: [["main()", [["ratings", "vector<int>", [], 1]]], ["reset()", [["r", "vector<int>&", "@ratings"]]]]}, n: "Python: r = [] only moves the LOCAL label r to a new empty list. ratings is untouched. C++: r = {} empties the real vector."},
+   {l: 9, c: 9, py: {fr: G({ratings: "o1"}), ob: {o1: L([4, 3, 5])}, out: "[4, 3, 5]"}, cp: {fr: M([["ratings", "vector<int>", []]]), out: "(empty)"}, n: "Opposite results! In Python, mutating a parameter (.append, [i] =) is visible outside; rebinding it (r = ...) is not."}
+  ]},
+ {id: "grid", name: "Grid trap", py: ["grid = [[0] * 3] * 3", "grid[0][0] = 1", "print(grid)", "good = [[0] * 3 for _ in range(3)]", "good[0][0] = 1", "print(good)"],
+  cpp: ["vector<vector<int>> grid(3, vector<int>(3, 0));", "grid[0][0] = 1;", "print(grid);", "// C++ already made 3 separate rows", "", ""],
+  steps: [
+   {l: 0, c: 0, py: {fr: G({grid: "g"}), ob: {g: L([{r: "r"}, {r: "r"}, {r: "r"}]), r: L([0, 0, 0])}}, cp: {fr: M([["grid", "vector<vector<int>>", [[0, 0, 0], [0, 0, 0], [0, 0, 0]]]])}, n: "* 3 repeats what is inside the outer list: three references to ONE row. C++ copies the row three times."},
+   {l: 1, c: 1, py: {fr: G({grid: "g"}), ob: {g: L([{r: "r"}, {r: "r"}, {r: "r"}]), r: L([1, 0, 0], {hl: 1})}}, cp: {fr: M([["grid", "vector<vector<int>>", [[1, 0, 0], [0, 0, 0], [0, 0, 0]], 1]])}, n: "Change row 0..."},
+   {l: 2, c: 2, py: {fr: G({grid: "g"}), ob: {g: L([{r: "r"}, {r: "r"}, {r: "r"}]), r: L([1, 0, 0])}, out: "[[1, 0, 0], [1, 0, 0], [1, 0, 0]]"}, cp: {fr: M([["grid", "vector<vector<int>>", [[1, 0, 0], [0, 0, 0], [0, 0, 0]]]]), out: "1 0 0 / 0 0 0 / 0 0 0"}, n: "...and every row shows it, because there is only one row."},
+   {l: 3, c: 3, py: {fr: G({grid: "g", good: "h"}), ob: {g: L([{r: "r"}, {r: "r"}, {r: "r"}]), r: L([1, 0, 0]), h: L([{r: "x"}, {r: "y"}, {r: "z"}], {hl: 1}), x: L([0, 0, 0]), y: L([0, 0, 0]), z: L([0, 0, 0])}, out: "[[1, 0, 0], [1, 0, 0], [1, 0, 0]]"}, cp: {fr: M([["grid", "vector<vector<int>>", [[1, 0, 0], [0, 0, 0], [0, 0, 0]]]]), out: "1 0 0 / 0 0 0 / 0 0 0"}, n: "The comprehension runs [0] * 3 again for each row, so we get three separate row objects."},
+   {l: 4, c: 3, py: {fr: G({grid: "g", good: "h"}), ob: {g: L([{r: "r"}, {r: "r"}, {r: "r"}]), r: L([1, 0, 0]), h: L([{r: "x"}, {r: "y"}, {r: "z"}]), x: L([1, 0, 0], {hl: 1}), y: L([0, 0, 0]), z: L([0, 0, 0])}, out: "[[1, 0, 0], [1, 0, 0], [1, 0, 0]]"}, cp: {fr: M([["grid", "vector<vector<int>>", [[1, 0, 0], [0, 0, 0], [0, 0, 0]]]]), out: "1 0 0 / 0 0 0 / 0 0 0"}, n: "Only the first row changes."},
+   {l: 5, c: 3, py: {fr: G({grid: "g", good: "h"}), ob: {g: L([{r: "r"}, {r: "r"}, {r: "r"}]), r: L([1, 0, 0]), h: L([{r: "x"}, {r: "y"}, {r: "z"}]), x: L([1, 0, 0]), y: L([0, 0, 0]), z: L([0, 0, 0])}, out: "[[1, 0, 0], [1, 0, 0], [1, 0, 0]]\n[[1, 0, 0], [0, 0, 0], [0, 0, 0]]"}, cp: {fr: M([["grid", "vector<vector<int>>", [[1, 0, 0], [0, 0, 0], [0, 0, 0]]]]), out: "1 0 0 / 0 0 0 / 0 0 0"}, n: "You will build rating matrices in Week 1. Always use the comprehension (or NumPy: np.zeros((3, 3)))."}
+  ]},
+ {id: "loop", name: "Loop variable", py: ["for i in range(3):", "    i = 10", "    print(i)"],
+  cpp: ["for (int i = 0; i < 3; i++) {", "    i = 10;", "    cout << i << endl;", "}"],
+  steps: [
+   {l: 0, c: 0, py: {fr: G({i: "a"}), ob: {rg: {t: "range", v: ["next: 1"]}, a: N(0)}}, cp: {fr: M([["i", "int", 0]])}, n: "Python asks range for its first value and sticks i on it. C++ makes a counter box i = 0."},
+   {l: 1, c: 1, py: {fr: G({i: "b"}), ob: {rg: {t: "range", v: ["next: 1"]}, b: N(10, {hl: 1})}}, cp: {fr: M([["i", "int", 10, 1]])}, n: "Both set i to 10."},
+   {l: 2, c: 2, py: {fr: G({i: "b"}), ob: {rg: {t: "range", v: ["next: 1"]}, b: N(10)}, out: "10"}, cp: {fr: M([["i", "int", 10]]), out: "10"}, n: "Both print 10."},
+   {l: 0, c: 0, py: {fr: G({i: "c"}), ob: {rg: {t: "range", v: ["next: 2"], hl: 1}, c: N(1, {hl: 1})}, out: "10"}, cp: {fr: M([["i", "int", 11, 1]]), out: "10\n(i = 11, and 11 < 3 is false: loop ends)"}, n: "Here they split. Python ignores what we did to i and simply asks range for the next value, 1. C++ does i++ on the SAME box: 10 becomes 11, the test fails, and the loop is over."},
+   {l: 2, c: 3, py: {fr: G({i: "b"}), ob: {rg: {t: "range", v: ["next: 2"]}, b: N(10)}, out: "10\n10"}, cp: {fr: M([["i", "int", 11]]), out: "10\n(loop finished)"}, n: "Python keeps going: i = 10, print."},
+   {l: 2, c: 3, py: {fr: G({i: "b"}), ob: {rg: {t: "range", v: ["used up"]}, b: N(10)}, out: "10\n10\n10"}, cp: {fr: M([["i", "int", 11]]), out: "10\n(loop finished)"}, n: "Python runs exactly 3 rounds, C++ runs 1. In Python, use a while loop if you need to change the counter yourself."}
+  ]},
+ {id: "default", name: "Default [] trap", py: ["def add_movie(m, watchlist=[]):", "    watchlist.append(m)", "    return watchlist", "", 'a = add_movie("Dangal")', 'b = add_movie("Jawan")', "print(b)"],
+  cpp: ["vector<string> add_movie(string m, vector<string> w = {}) {", "    w.push_back(m);", "    return w;", "}", 'auto a = add_movie("Dangal");', 'auto b = add_movie("Jawan");', "print(b);"],
+  steps: [
+   {l: 0, c: 0, py: {fr: [["Global", {}], ["stored in add_movie", {"default": "d"}]], ob: {d: L([], {hl: 1})}}, cp: {fr: M([])}, n: "Python creates the default list ONCE, when the def line runs, and keeps it inside the function. C++ will create a fresh {} on every call."},
+   {l: 1, c: 1, py: {fr: [["Global", {}], ["stored in add_movie", {"default": "d"}], ["add_movie()", {watchlist: "d"}]], ob: {d: L(['"Dangal"'], {hl: 1})}}, cp: {fr: [["main()", []], ["add_movie()", [["w", "vector<string>", ['"Dangal"'], 1]]]]}, n: "First call: watchlist is a label on the stored default list, so the append goes into it."},
+   {l: 4, c: 4, py: {fr: [["Global", {a: "d"}], ["stored in add_movie", {"default": "d"}]], ob: {d: L(['"Dangal"'])}}, cp: {fr: M([["a", "vector<string>", ['"Dangal"'], 1]])}, n: "a is the returned list: the SAME stored default."},
+   {l: 1, c: 1, py: {fr: [["Global", {a: "d"}], ["stored in add_movie", {"default": "d"}], ["add_movie()", {watchlist: "d"}]], ob: {d: L(['"Dangal"', '"Jawan"'], {hl: 1})}}, cp: {fr: [["main()", [["a", "vector<string>", ['"Dangal"']]]], ["add_movie()", [["w", "vector<string>", ['"Jawan"'], 1]]]]}, n: "Second call: the default is not fresh. It still holds \"Dangal\". C++ starts again from an empty vector."},
+   {l: 6, c: 6, py: {fr: [["Global", {a: "d", b: "d"}], ["stored in add_movie", {"default": "d"}]], ob: {d: L(['"Dangal"', '"Jawan"'])}, out: "['Dangal', 'Jawan']"}, cp: {fr: M([["a", "vector<string>", ['"Dangal"']], ["b", "vector<string>", ['"Jawan"']]]), out: "Jawan"}, n: "Fix: def add_movie(m, watchlist=None): then inside, if watchlist is None: watchlist = []. You will do exactly this in the Week 0 task."}
+  ]},
+ {id: "view", name: "NumPy view", py: ["import numpy as np", "a = np.array([1, 2, 3, 4])", "b = a[1:3]       # array slice", "b[0] = 99", "print(a)", "c = [1, 2, 3, 4]", "d = c[1:3]       # list slice", "d[0] = 99", "print(c)"], cpp: null,
+  cppNote: "Plain C++ has no everyday match for this. The closest idea is std::span: a window onto memory that belongs to someone else.",
+  steps: [
+   {l: 1, py: {fr: G({a: "a"}), ob: {a: {t: "ndarray", v: [1, 2, 3, 4]}}}, n: "An array object labelled a."},
+   {l: 2, py: {fr: G({a: "a", b: "b"}), ob: {a: {t: "ndarray", v: [1, 2, 3, 4]}, b: {t: "ndarray (view)", v: [2, 3], shares: "a", hl: 1}}}, n: "An array slice is a VIEW: a small new object that looks into a's memory instead of copying it (dashed line)."},
+   {l: 3, py: {fr: G({a: "a", b: "b"}), ob: {a: {t: "ndarray", v: [1, 99, 3, 4], hl: 1}, b: {t: "ndarray (view)", v: [99, 3], shares: "a", hl: 1}}}, n: "Writing through the view writes into a's memory."},
+   {l: 4, py: {fr: G({a: "a", b: "b"}), ob: {a: {t: "ndarray", v: [1, 99, 3, 4]}, b: {t: "ndarray (view)", v: [99, 3], shares: "a"}}, out: "[ 1 99  3  4]"}, n: "a changed. NumPy does this on purpose: copying big arrays is slow."},
+   {l: 6, py: {fr: G({a: "a", b: "b", c: "c", d: "d"}), ob: {a: {t: "ndarray", v: [1, 99, 3, 4]}, b: {t: "ndarray (view)", v: [99, 3], shares: "a"}, c: L([1, 2, 3, 4]), d: L([2, 3], {hl: 1})}, out: "[ 1 99  3  4]"}, n: "A LIST slice is different: it is a brand-new list."},
+   {l: 8, py: {fr: G({a: "a", b: "b", c: "c", d: "d"}), ob: {a: {t: "ndarray", v: [1, 99, 3, 4]}, b: {t: "ndarray (view)", v: [99, 3], shares: "a"}, c: L([1, 2, 3, 4]), d: L([99, 3], {hl: 1})}, out: "[ 1 99  3  4]\n[1, 2, 3, 4]"}, n: "So c is safe. Remember: list slices copy, array slices share. Use .copy() on arrays when you want independence."}
+  ]}
+];
+
+const CW = 8.1, PAD = 10;
+function cellText(v){ return typeof v === "object" && v !== null ? "•" : String(v); }
+function svgEl(tag, a, inner){ return `<${tag} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(" ")}>${inner || ""}</${tag}>`; }
+function pathC(x1, y1, x2, y2){ const dx = Math.max(30, (x2 - x1) / 2); return `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`; }
+
+function drawPy(st, width){
+  const ink = "currentColor", red = "#c8102e", pop = "#e0a800";
+  let names = [], y = 8, s = "";
+  st.fr.forEach(([fname, vars]) => {
+    s += svgEl("text", {x: 6, y: y + 12, fill: "currentColor", "font-family": "Source Sans 3", "font-size": 12, "font-weight": 600, opacity: .7}, esc(fname));
+    y += 20;
+    Object.entries(vars).forEach(([n, id]) => { names.push({n, id, y}); y += 32; });
+    if(!Object.keys(vars).length) y += 6;
+    y += 6;
+  });
+  const nameW = Math.max(40, ...names.map(o => o.n.length * CW + 16));
+  names.forEach(o => { s += svgEl("rect", {x: 6, y: o.y, width: nameW, height: 24, rx: 5, fill: "none", stroke: ink}); s += svgEl("text", {x: 6 + nameW / 2, y: o.y + 16, "text-anchor": "middle", fill: ink}, esc(o.n)); });
+  const ox = Math.max(nameW + 70, Math.min(width * 0.42, nameW + 120));
+  let oy = 8; const pos = {};
+  Object.entries(st.ob).forEach(([id, o]) => {
+    const cells = o.v.map(cellText);
+    const cw = cells.map(c => Math.max(30, c.length * CW + 14));
+    const w = cw.reduce((a, b) => a + b, 0) || 34;
+    pos[id] = {x: ox, y: oy + 16, w, h: 28, cw};
+    oy += 16 + 28 + 18;
+  });
+  const H = Math.max(y, oy) + 4;
+  let arrows = "", boxes = "";
+  Object.entries(st.ob).forEach(([id, o]) => {
+    const p = pos[id], op = o.gone ? .3 : 1;
+    let g = svgEl("text", {x: p.x, y: p.y - 4, fill: "currentColor", "font-family": "Source Sans 3", "font-size": 12, opacity: .75}, esc(o.t) + (o.gone ? "  (no labels left: freed)" : ""));
+    g += svgEl("rect", {x: p.x, y: p.y, width: p.w, height: p.h, rx: 5, fill: o.hl ? "rgba(255,207,58,.35)" : "none", stroke: o.hl ? pop : ink, "stroke-width": o.hl ? 2.5 : 1.2});
+    let cx = p.x;
+    if(!o.v.length) g += svgEl("text", {x: p.x + 17, y: p.y + 19, "text-anchor": "middle", fill: ink, opacity: .5}, "");
+    o.v.forEach((v, i) => {
+      if(i) g += svgEl("line", {x1: cx, y1: p.y, x2: cx, y2: p.y + p.h, stroke: ink, "stroke-width": .8, opacity: .6});
+      g += svgEl("text", {x: cx + p.cw[i] / 2, y: p.y + 19, "text-anchor": "middle", fill: ink}, esc(cellText(v)));
+      if(typeof v === "object" && v !== null && pos[v.r]){
+        const t = pos[v.r];
+        arrows += svgEl("path", {d: `M${cx + p.cw[i] / 2},${p.y + p.h} C${cx + p.cw[i] / 2},${t.y + t.h / 2} ${t.x - 40},${t.y + t.h / 2} ${t.x - 2},${t.y + t.h / 2}`, fill: "none", stroke: red, "stroke-width": 1.4, opacity: op, "marker-end": "url(#ah)"});
+      }
+      cx += p.cw[i];
+    });
+    if(o.shares && pos[o.shares]){
+      const t = pos[o.shares];
+      arrows += svgEl("path", {d: `M${p.x + p.w},${p.y + 6} C${p.x + p.w + 50},${p.y} ${t.x + t.w + 50},${t.y + t.h} ${t.x + t.w},${t.y + t.h - 6}`, fill: "none", stroke: pop, "stroke-width": 2, "stroke-dasharray": "5 4"});
+      g += svgEl("text", {x: Math.max(p.x + p.w, t.x + t.w) + 34, y: (p.y + t.y + t.h) / 2 + 4, fill: "currentColor", "font-family": "Source Sans 3", "font-size": 12}, "shares memory");
+    }
+    boxes += `<g opacity="${op}">${g}</g>`;
+  });
+  names.forEach(o => { const t = pos[o.id]; if(t) arrows += svgEl("path", {d: pathC(6 + nameW, o.y + 12, t.x - 2, t.y + t.h / 2), fill: "none", stroke: red, "stroke-width": 1.8, "marker-end": "url(#ah)"}); });
+  const W = Math.max(width, ...Object.values(pos).map(p => p.x + p.w + 130));
+  return `<svg viewBox="0 0 ${W} ${H}" style="max-height:${H * 1.15}px" role="img" aria-label="Python memory: names on the left point to objects on the right"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${red}"/></marker></defs>${s}${arrows}${boxes}</svg>`;
+}
+function drawCpp(st, width){
+  const ink = "currentColor", blue = "#1f4fd8", pop = "#e0a800";
+  let y = 8, s = "", where = {}, refs = [], maxX = 0;
+  st.fr.forEach(([fname, vars]) => {
+    s += svgEl("text", {x: 6, y: y + 12, fill: "currentColor", "font-family": "Source Sans 3", "font-size": 12, "font-weight": 600, opacity: .7}, esc(fname));
+    y += 20;
+    if(!vars.length){ s += svgEl("text", {x: 12, y: y + 12, fill: "currentColor", "font-family": "Source Sans 3", "font-size": 12, opacity: .5}, "(no variables yet)"); y += 22; }
+    vars.forEach(([n, type, val, hl]) => {
+      const nameW = n.length * CW + 10;
+      s += svgEl("text", {x: 10, y: y + 18, fill: ink, "font-weight": 700}, esc(n));
+      s += svgEl("text", {x: 10, y: y + 32, fill: "currentColor", "font-size": 10, opacity: .6}, esc(type));
+      const bx = Math.min(230, 28 + Math.max(n.length * CW, type.length * 7.2));
+      if(typeof val === "string" && val.startsWith("@")){ refs.push({y: y + 12, to: val.slice(1), x: bx}); s += svgEl("text", {x: bx + 4, y: y + 17, fill: blue, "font-family": "Source Sans 3", "font-size": 13}, "another name for " + esc(val.slice(1))); maxX = Math.max(maxX, bx + 200); y += 42; return; }
+      const rows = Array.isArray(val) ? (Array.isArray(val[0]) ? val : [val]) : [[val]];
+      const cw = Math.max(30, ...rows.flat().map(v => String(v).length * CW + 12));
+      const cols = Math.max(1, ...rows.map(r => r.length));
+      const w = rows.every(r => r.length === 0) ? 40 : cols * cw + 8, h = rows.length * 26 + 8;
+      s += svgEl("rect", {x: bx, y, width: w, height: h, rx: 4, fill: hl ? "rgba(255,207,58,.35)" : "none", stroke: hl ? pop : blue, "stroke-width": hl ? 2.5 : 1.6});
+      rows.forEach((r, ri) => r.forEach((v, ci) => {
+        s += svgEl("rect", {x: bx + 4 + ci * cw, y: y + 4 + ri * 26, width: cw, height: 24, fill: "none", stroke: blue, "stroke-width": .6, opacity: .7});
+        s += svgEl("text", {x: bx + 4 + ci * cw + cw / 2, y: y + 21 + ri * 26, "text-anchor": "middle", fill: ink}, esc(v));
+      }));
+      where[n] = {x: bx, y: y + h / 2, w}; maxX = Math.max(maxX, bx + w + 8);
+      y += Math.max(h, 34) + 12;
+    });
+    y += 6;
+  });
+  let arr = "";
+  refs.forEach(r => { const t = where[r.to]; if(t) arr += svgEl("path", {d: `M${r.x},${r.y} C${r.x - 40},${r.y} ${t.x - 40},${t.y} ${t.x - 2},${t.y}`, fill: "none", stroke: blue, "stroke-width": 1.6, "stroke-dasharray": "4 3", "marker-end": "url(#bh)"}); });
+  return `<svg viewBox="0 0 ${Math.max(width, maxX)} ${y + 4}" role="img" aria-label="C++ memory: each variable is a box"><defs><marker id="bh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${blue}"/></marker></defs>${arr}${s}</svg>`;
+}
+class Viz{
+  constructor(el, list, opt){ this.el = el; this.list = list; this.opt = opt || {}; this.si = 0; this.k = 0; el._viz = this; this.build(); }
+  build(){
+    const chips = this.opt.fixed ? "" : `<div class="chips" role="group" aria-label="Examples">${this.list.map((s, i) => `<button aria-pressed="${i === 0}" data-i="${i}">${i + 1}. ${esc(s.name)}</button>`).join("")}</div>`;
+    this.el.innerHTML = chips + `<div class="sides"><div class="side"><h4>Python <small>names are labels on objects</small></h4><div class="src py"></div><div class="verr"></div><div class="pic py"></div><div class="vout py"></div></div><div class="side"><h4>C++ <small>variables are boxes</small></h4><div class="src cp"></div><div class="pic cp"></div><div class="vout cp"></div></div></div><div class="ctrl"><button class="btn" data-a="prev">◀ Back</button><button class="btn main" data-a="next">Next ▶</button><button class="btn" data-a="restart">↺ Restart</button><span class="stp"></span></div><div class="vnote" aria-live="polite"></div>`;
+    this.el.addEventListener("click", e => {
+      const b = e.target.closest("button"); if(!b) return;
+      if(b.dataset.i !== undefined){ this.si = +b.dataset.i; this.k = 0; this.el.querySelectorAll(".chips button").forEach(c => c.setAttribute("aria-pressed", c === b)); }
+      else if(b.dataset.a === "next") this.k = Math.min(this.k + 1, this.list[this.si].steps.length - 1);
+      else if(b.dataset.a === "prev") this.k = Math.max(this.k - 1, 0);
+      else if(b.dataset.a === "restart") this.k = 0;
+      this.draw();
+    });
+    this.draw();
+  }
+  draw(){
+    const sc = this.list[this.si], st = sc.steps[this.k], q = sel => this.el.querySelector(sel);
+    const w = Math.max(280, (q(".side").clientWidth || 420) - 20);
+    q(".src.py").innerHTML = sc.py.map((t, i) => `<div class="${i === st.l ? "cur" : ""}">${esc(t)}</div>`).join("");
+    q(".pic.py").innerHTML = drawPy(st.py, w);
+    q(".verr").textContent = st.py.err ? "✖ " + st.py.err : "";
+    q(".vout.py").textContent = "output: " + (st.py.out || "");
+    if(sc.cpp){
+      q(".src.cp").style.display = ""; q(".vout.cp").style.display = "";
+      q(".src.cp").innerHTML = sc.cpp.map((t, i) => `<div class="${i === st.c ? "cur" : ""}">${esc(t)}</div>`).join("");
+      q(".pic.cp").innerHTML = drawCpp(st.cp, w);
+      q(".vout.cp").textContent = "output: " + (st.cp.out || "");
+    } else {
+      q(".src.cp").style.display = "none"; q(".vout.cp").style.display = "none";
+      q(".pic.cp").innerHTML = `<div class="cppnote">${esc(sc.cppNote)}</div>`;
+    }
+    q(".stp").textContent = `Step ${this.k + 1} of ${sc.steps.length}`;
+    q("[data-a=prev]").disabled = this.k === 0; q("[data-a=next]").disabled = this.k === sc.steps.length - 1;
+    q(".vnote").textContent = st.n;
+  }
+}
+new Viz($("mainViz"), SC);
+window.addEventListener("resize", () => document.querySelectorAll(".viz").forEach(v => v._viz && v._viz.draw()));
+
+const fromHash = () => show("t-" + (location.hash.slice(1) || "start"));
+window.addEventListener("hashchange", fromHash); fromHash();
+}
+</script>
+</body>
+</html>

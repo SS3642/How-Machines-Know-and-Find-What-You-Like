@@ -4,7 +4,7 @@ A 4-week WiDS 6.0 guided project (Analytics Club, IIT Bombay) on recommender sys
 
 The one idea that ties everything together: **embeddings**. Turn things (users, movies, words, sentences) into vectors so that similar things sit close together, then find what is close.
 
-- **Week 0:** a gentle toolkit warm-up (Python, classes, NumPy, pandas, matplotlib).
+- **Week 0:** Python from zero, with an interactive page you can run in the browser (basics, mutability vs C++, classes, NumPy, pandas, matplotlib) and an auto-checked task.
 - **Weeks 1 and 2:** encode taste as vectors and find what is relevant (recommender systems).
 - **Weeks 3 and 4:** turn text into vectors, then connect a pretrained LLM to our data with RAG (Retrieval-Augmented Generation).
 - **Final project:** a chat-based recommender. Example request: *"Something like Inception but lighter, preferably Hindi, I liked 3 Idiots."*
@@ -27,7 +27,7 @@ Expected load: about 3 hours of reading or videos plus 3 to 4 hours of notebook 
 
 | Week | Theme | You build |
 |---|---|---|
-| [0](Week_0_Toolkit) | Your toolkit | Small demos with Python classes, NumPy, pandas and matplotlib |
+| [0](Week_0_Toolkit) | Your Python toolkit | Movie Night Manager: functions, classes, NumPy, pandas and charts on your own ratings |
 | [1](Week_1_Taste_as_Vectors) | Taste as vectors | Popularity and "friends like you" recommenders |
 | [2](Week_2_Learning_and_Measuring) | Learning and measuring | Item-item CF and SVD, compared on one leaderboard |
 | [3](Week_3_Text_as_Vectors_and_Search) | Text as vectors and search | Bigram model, semantic "more like this" search |
@@ -37,7 +37,7 @@ See [Final_Project](Final_Project) for the brief and grading.
 
 ## Getting started
 
-1. Open a week's notebook in Colab. Week 0: [open in Colab](https://colab.research.google.com/github/SS3642/How-Machines-Know-and-Find-What-You-Like/blob/main/Week_0_Toolkit/week0_toolkit.ipynb).
+1. Start with the [Week 0 reading page](https://ss3642.github.io/How-Machines-Know-and-Find-What-You-Like/Week_0_Toolkit/reading.html), then open the [Week 0 task in Colab](https://colab.research.google.com/github/SS3642/How-Machines-Know-and-Find-What-You-Like/blob/main/Week_0_Toolkit/week0_assignment.ipynb).
 2. Choose **File > Save a copy in Drive** and work on your own copy.
 3. Run the cells from top to bottom.
 
@@ -47,7 +47,8 @@ See [Final_Project](Final_Project) for the brief and grading.
 
 | Resource | Type | Time | Notes |
 |---|---|---|---|
-| [Week 0 notebook](Week_0_Toolkit/week0_toolkit.ipynb) | Ours | 3 to 4 h | Start here |
+| [Reading page: Learn the language before you teach the machine](https://ss3642.github.io/How-Machines-Know-and-Find-What-You-Like/Week_0_Toolkit/reading.html) | Ours | 5 to 6 h | Start here. Run Python in the browser, predict-the-output cards, Python vs C++ memory visualiser |
+| [Week 0 task: Movie Night Manager](https://colab.research.google.com/github/SS3642/How-Machines-Know-and-Find-What-You-Like/blob/main/Week_0_Toolkit/week0_assignment.ipynb) | Ours | 2 to 3 h | The Week 0 deliverable, with automatic checks |
 | [Kaggle Learn: Python](https://www.kaggle.com/learn/python) | Course | As needed | Only if you have never written Python |
 | [Python tutorial, chapter 9: Classes](https://docs.python.org/3/tutorial/classes.html) | Read | 30 min | Sections 9.3 and 9.5 are enough |
 | [NumPy: the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html) | Read | 45 min | Creating, indexing and operating on arrays |
