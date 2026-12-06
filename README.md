@@ -41,6 +41,14 @@ See [Final_Project](Final_Project) for the brief and grading.
 2. Choose **File > Save a copy in Drive** and work on your own copy.
 3. Run the cells from top to bottom.
 
+## Code familiarity
+
+We put no restrictions on AI usage. We have **zero tolerance for code unfamiliarity**: every line of code you submit must be understood by you and be reproducible by you without any help. Going through AI-generated code does not make you familiar with it.
+
+## Submissions
+
+Each mentee keeps one public GitHub repository for the project, with one folder per week (`week0/`, `week1/`, ...), and shares its link through the form on the group.
+
 ## Resources
 
 ### Week 0: Toolkit

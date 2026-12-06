@@ -47,7 +47,7 @@ pre{background:var(--code);color:#f4ecea;border-radius:10px;padding:14px 16px;ov
 .sample{font-size:14px;color:var(--mute)}
 details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0;background:var(--bg)}
 summary{cursor:pointer;font-weight:600;min-height:28px}
-.btn{font:600 15px "Source Sans 3",sans-serif;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+.btn{text-decoration:none;display:inline-block;font:600 15px "Source Sans 3",sans-serif;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
 .btn.main{background:var(--red);border-color:var(--red);color:#fff}
 .btn:disabled{opacity:.45;cursor:default}
 
@@ -1094,48 +1094,34 @@ plt.show()</textarea></div>
 
 <!-- ============ 10. TASK ============ -->
 <section role="tabpanel" id="t-task" class="band">
-  <div class="cols">
-    <div class="read">
-      <h2>Your Week 0 task: Movie Night Manager</h2>
-      <p>One Colab notebook that builds a small movie tracker step by step, using <b>your own ratings</b>. Every part has automatic checks: run them and you get a green ✅ or a hint. By the end you will have used every tool from this page on something that is yours.</p>
-      <p><a class="btn main" href="https://colab.research.google.com/github/SS3642/How-Machines-Know-and-Find-What-You-Like/blob/main/Week_0_Toolkit/week0_assignment.ipynb" target="_blank" rel="noopener">Open the assignment in Colab ↗</a></p>
-      <div class="scroll"><table>
-        <tr><th>Part</th><th>What you do</th><th>Time</th></tr>
-        <tr><td>0. Setup</td><td>Your roll number and your ratings of 8 movies</td><td>10 min</td></tr>
-        <tr><td>1. Predict, then run</td><td>Write your guess before running 6 tricky snippets, then explain any surprise</td><td>25 min</td></tr>
-        <tr><td>2. Functions</td><td>Write 4 small functions about ratings</td><td>25 min</td></tr>
-        <tr><td>3. Bug hunt</td><td>Fix 3 mutability bugs from tab 5</td><td>25 min</td></tr>
-        <tr><td>4. Classes</td><td><code>Movie</code> and <code>Watchlist</code> classes</td><td>25 min</td></tr>
-        <tr><td>5. NumPy</td><td>Find which friend's taste is closest to yours</td><td>20 min</td></tr>
-        <tr><td>6. pandas</td><td>Popularity table with a minimum number of ratings</td><td>20 min</td></tr>
-        <tr><td>7. matplotlib</td><td>Two labelled charts</td><td>15 min</td></tr>
-        <tr><td>8. Reflection</td><td>Three short answers in your own words</td><td>10 min</td></tr>
-      </table></div>
-      <h3>How to submit</h3>
-      <ol>
-        <li>In Colab: <b>File &gt; Save a copy in Drive</b>, then work in your copy.</li>
-        <li>Run the final cell; it shows how many checks you passed.</li>
-        <li><b>File &gt; Download &gt; .ipynb</b> and submit it through the form shared on the group, by the date announced there.</li>
-      </ol>
-      <h3>About AI tools</h3>
-      <p>You may use AI to understand an error message. Your <b>predictions, explanations and reflections must be your own</b>, and you should be able to explain any line you submit in a short call with a mentor. Everyone gets different numbers (your roll number and ratings decide them), so copying will not match.</p>
-    </div>
-    <div class="card">
-      <h3>Before you start, can you...</h3>
-      <div class="checks" id="ready">
-        <label><input type="checkbox"> explain the difference between <code>/</code> and <code>//</code>?</label>
-        <label><input type="checkbox"> slice a string and a list, including with a negative step?</label>
-        <label><input type="checkbox"> write a function with a default parameter, and call it with a keyword?</label>
-        <label><input type="checkbox"> say why <code>b = a</code> then <code>b.append(4)</code> changes <code>a</code>, and fix it?</label>
-        <label><input type="checkbox"> name two places where Python and C++ behave differently?</label>
-        <label><input type="checkbox"> write a class with <code>__init__</code> and one method?</label>
-        <label><input type="checkbox"> use <code>axis=0</code> vs <code>axis=1</code> correctly?</label>
-        <label><input type="checkbox"> use <code>groupby</code> to get an average per group?</label>
-        <label><input type="checkbox"> make a chart with a title and both axis labels?</label>
-      </div>
-      <p id="readyMsg" class="sample"></p>
-      <p><b>Predict score:</b> <span class="score" id="totalScore2">0 / 0</span></p>
-    </div>
+  <div class="read">
+    <h2>Your Week 0 task: Movie Night Manager</h2>
+    <p>One Colab notebook in which you build a small movie tracker: plain Python, three bug fixes, two classes, then NumPy, pandas and matplotlib on data generated from your own roll number and ratings. Check cells print <code>PASS</code> or <code>FAIL</code> as you go.</p>
+    <p><a class="btn main" href="https://colab.research.google.com/github/SS3642/How-Machines-Know-and-Find-What-You-Like/blob/main/Week_0_Toolkit/week0_assignment.ipynb" target="_blank" rel="noopener">Open the assignment in Colab ↗</a></p>
+    <div class="scroll"><table>
+      <tr><th>Part</th><th>Content</th></tr>
+      <tr><td>0</td><td>Setup: your roll number and your ratings of 8 movies</td></tr>
+      <tr><td>1</td><td>Predict, then run: six snippets, and an explanation for every wrong prediction</td></tr>
+      <tr><td>2</td><td>Functions, specified only by their docstrings</td></tr>
+      <tr><td>3</td><td>Bug hunt: three functions that run but break their own specification</td></tr>
+      <tr><td>4</td><td>Classes: <code>Movie</code> and <code>Watchlist</code></td></tr>
+      <tr><td>5</td><td>NumPy: whose taste is closest to yours</td></tr>
+      <tr><td>6</td><td>pandas: popularity table of a movie club</td></tr>
+      <tr><td>7</td><td>matplotlib: two charts</td></tr>
+      <tr><td>8</td><td>Two short written answers</td></tr>
+    </table></div>
+
+    <h3>Code familiarity</h3>
+    <p>We put no restrictions on AI usage. We have <b>zero tolerance for code unfamiliarity</b>: every line of code you submit must be understood by you and be reproducible by you without any help. Going through AI-generated code does not make you familiar with it.</p>
+
+    <h3>Submitting: your own project repository</h3>
+    <p>Every mentee keeps one GitHub repository for the whole project, with one folder per week.</p>
+    <ol>
+      <li>Create a GitHub account if you do not have one, and a new <b>public</b> repository for this project, for example <code>wids-how-machines-&lt;roll number&gt;</code>.</li>
+      <li>In Colab, <b>File &gt; Download &gt; Download .ipynb</b> once you are done.</li>
+      <li>Put the notebook in a folder <code>week0/</code> of your repository, either with git or on the GitHub website (<b>Add file &gt; Upload files</b>, and type <code>week0/</code> before the file name).</li>
+      <li>Share the repository link in the form on the group before the deadline. Later weeks go into <code>week1/</code>, <code>week2/</code> and so on in the same repository.</li>
+    </ol>
   </div>
 </section>
 
@@ -1323,7 +1309,7 @@ function updateScores(){
     tr += r; tt += cards.length;
     const s = document.querySelector(`[data-score="${g.dataset.group}"]`); if(s) s.textContent = `${r} / ${cards.length}`;
   });
-  ["totalScore", "totalScore2"].forEach(id => { $(id).textContent = `${tr} / ${tt}`; });
+  $("totalScore").textContent = `${tr} / ${tt}`;
 }
 document.querySelectorAll(".pqs").forEach(g => {
   g.querySelectorAll(".pq").forEach((card, i) => {
@@ -1405,12 +1391,6 @@ function drawGroup(){
   $("gbCode").textContent = `ratings.groupby("${$("gbCol").value}")["rating"].${agg}()`;
 }
 $("gbCol").onchange = drawGroup; $("gbAgg").onchange = drawGroup; drawGroup();
-
-/* ---------------- readiness checklist ---------------- */
-const rc = [...document.querySelectorAll("#ready input")];
-rc.forEach((c, i) => { c.checked = store.get("w0ready" + i) === "1"; c.onchange = () => { store.set("w0ready" + i, c.checked ? "1" : "0"); readyMsg(); }; });
-function readyMsg(){ const n = rc.filter(c => c.checked).length; $("readyMsg").textContent = n === rc.length ? "All ticked. You are ready for the task!" : `${n} of ${rc.length} ticked. Revisit the tabs for the rest.`; }
-readyMsg();
 
 /* ================= Memory visualiser ================= */
 /* Python state: fr = [[frameName, {name: objId}]], ob = {id: {t, v, hl, gone, shares, note}}.

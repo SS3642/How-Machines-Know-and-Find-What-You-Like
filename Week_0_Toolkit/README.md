@@ -17,31 +17,34 @@ An interactive page. Every example runs **in your browser** (no installation): e
 | 8. pandas | DataFrames, filtering, `groupby` (with a playground), `merge`, `pivot_table` |
 | 9. matplotlib | Figure and axes, the four charts we use |
 
-Each tab ends with **predict-the-output** cards. Guess first, then click.
+Each tab ends with predict-the-output cards. Guess first, then click.
 
-## 2. Do: [Week 0 task: Movie Night Manager](https://colab.research.google.com/github/SS3642/How-Machines-Know-and-Find-What-You-Like/blob/main/Week_0_Toolkit/week0_assignment.ipynb)
+## 2. Do: [Week 0 assignment: Movie Night Manager](https://colab.research.google.com/github/SS3642/How-Machines-Know-and-Find-What-You-Like/blob/main/Week_0_Toolkit/week0_assignment.ipynb)
 
-A Colab notebook that builds a small movie tracker from **your own ratings**, with automatic ✅ / ❌ checks after every part.
+A Colab notebook that builds a small movie tracker on data generated from your roll number and your own ratings. Check cells print `PASS` or `FAIL`.
 
-| Part | Topic | Time |
-|---|---|---|
-| 0 | Setup: roll number and your ratings of 8 movies | 10 min |
-| 1 | Predict, then run (6 snippets) | 25 min |
-| 2 | Functions | 25 min |
-| 3 | Bug hunt: three mutability bugs | 25 min |
-| 4 | Classes: `Movie` and `Watchlist` | 25 min |
-| 5 | NumPy: whose taste is closest to yours? | 20 min |
-| 6 | pandas: the movie club popularity table | 20 min |
-| 7 | matplotlib: two labelled charts | 15 min |
-| 8 | Reflection, in your own words | 10 min |
+| Part | Content |
+|---|---|
+| 0 | Setup: roll number and your ratings of 8 movies |
+| 1 | Predict, then run: six snippets, with an explanation for every wrong prediction |
+| 2 | Functions, specified by their docstrings |
+| 3 | Bug hunt: three functions that break their own specification |
+| 4 | Classes: `Movie` and `Watchlist` |
+| 5 | NumPy: whose taste is closest to yours |
+| 6 | pandas: popularity table of a movie club |
+| 7 | matplotlib: two charts |
+| 8 | Two short written answers |
+
+### Code familiarity
+
+We put no restrictions on AI usage. We have **zero tolerance for code unfamiliarity**: every line of code you submit must be understood by you and be reproducible by you without any help. Going through AI-generated code does not make you familiar with it.
 
 ### Submit
 
-1. **File > Save a copy in Drive**, and work in your copy.
-2. Run the final cell to see your score.
-3. **File > Download > .ipynb**, and submit it through the form shared on the group.
-
-You may use AI to understand an error message. Predictions, explanations and reflections must be your own, and you should be able to explain any line in a short call with a mentor.
+1. Create a public GitHub repository for the project, for example `wids-how-machines-<roll number>`.
+2. Download your finished notebook from Colab (**File > Download > Download .ipynb**).
+3. Put it in a folder `week0/` of your repository (with git, or **Add file > Upload files** on GitHub, typing `week0/` before the file name).
+4. Share the repository link through the form on the group. Later weeks go into `week1/`, `week2/` and so on.
 
 ## Extra reading (optional)
 
