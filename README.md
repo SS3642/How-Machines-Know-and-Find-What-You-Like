@@ -33,7 +33,7 @@ Expected load: about 3 hours of reading or videos plus 3 to 4 hours of notebook 
 | [3](Week_3_Text_as_Vectors_and_Search) | Text as vectors and search | Bigram model, semantic "more like this" search |
 | [4](Week_4_RAG_and_Final_Build) | RAG and the final build | Chat recommender app with Streamlit or Gradio |
 
-See [Final_Project](Final_Project) for the brief and grading.
+See [Final_Project](Final_Project) for the brief.
 
 ## Getting started
 
