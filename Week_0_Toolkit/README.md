@@ -11,7 +11,7 @@ An interactive page. Every example runs **in your browser** (no installation): e
 | 2. Python basics | Types, operators (`/` vs `//`, `and` / `or`), strings and slicing (with a slice explorer), conversions |
 | 3. Lists, tuples, dicts | The four containers, `sort` vs `sorted`, slice copies, comprehensions |
 | 4. Loops and functions | `if`, `for`, `range`, `while`, loop `else`, functions, default and keyword arguments, scope (LEGB), modules |
-| 5. Names vs boxes ⭐ | Mutability, step by step: what Python does in memory next to what C++ does, in 10 examples |
+| 5. Names vs boxes  | Mutability, step by step: what Python does in memory next to what C++ does, in 10 examples |
 | 6. Classes | `__init__`, `self`, methods, `__repr__`, inheritance, the class attribute trap |
 | 7. NumPy | Arrays, `axis`, masks, broadcasting, dot product, views vs copies |
 | 8. pandas | DataFrames, filtering, `groupby` (with a playground), `merge`, `pivot_table` |
