@@ -1182,7 +1182,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 /* ---------------- tabs ---------------- */
-const tabs = [["t-start","1. Start here"],["t-basics","2. Python basics"],["t-coll","3. Lists, tuples, dicts"],["t-flow","4. Loops and functions"],["t-names","5. Names vs boxes ⭐"],["t-class","6. Classes"],["t-numpy","7. NumPy"],["t-pandas","8. pandas"],["t-plot","9. matplotlib"],["t-task","10. Your task"]];
+const tabs = [["t-start","1. Start here"],["t-basics","2. Python basics"],["t-coll","3. Lists, tuples, dicts"],["t-flow","4. Loops and functions"],["t-names","5. Names vs boxes "],["t-class","6. Classes"],["t-numpy","7. NumPy"],["t-pandas","8. pandas"],["t-plot","9. matplotlib"],["t-task","10. Your task"]];
 const tl = $("tabs");
 tl.innerHTML = tabs.map(t => `<button role="tab" id="b-${t[0]}" aria-controls="${t[0]}">${t[1]}</button>`).join("");
 const MINS = ["5 min", "45 min", "45 min", "45 min", "45 min", "30 min", "40 min", "40 min", "20 min", "2 to 3 h"];
