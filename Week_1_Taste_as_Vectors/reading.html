@@ -252,6 +252,69 @@ Zoya distance: 2.83 cosine: 0.984</pre>
   </div>
 </section>
 
+<section role="tabpanel" id="t-scale" class="band">
+  <div class="cols">
+    <div class="read">
+      <h2>From 4 friends to 610 users</h2>
+      <p>Everything so far used 4 friends and 4 movies. MovieLens, the dataset in this week's notebook, has <b>610 users</b>, about <b>9,700 movies</b> and <b>100,836 ratings</b>. The ideas do not change. Five practical things do, and this tab walks through them in the order your notebook needs them.</p>
+
+      <h3>1. The data arrives as a long list, not a grid</h3>
+      <p>Real rating data is stored one rating per row: who, what, how many stars. Our friends would look like this:</p>
+      <div class="scroll"><table>
+        <tr><th>userId</th><th>movieId</th><th class="n">rating</th></tr>
+        <tr><td>Aarav</td><td>3 Idiots</td><td class="n">5</td></tr>
+        <tr><td>Aarav</td><td>Dangal</td><td class="n">4</td></tr>
+        <tr><td>Meera</td><td>Jawan</td><td class="n">5</td></tr>
+        <tr><td colspan="3" class="sample">... one row for every rating that exists</td></tr>
+      </table></div>
+      <p>To compare people as vectors we need the <b>grid</b>: one row per user, one column per movie. pandas builds it in one line:</p>
+<pre><span class="c"># rows = users, columns = movies, cells = ratings</span>
+R = ratings.pivot_table(index="userId", columns="movieId", values="rating")</pre>
+
+      <h3>2. Almost the whole grid is empty</h3>
+      <p>610 users times about 9,700 movies is close to 6 million cells, but there are only about 100,000 ratings. Roughly <b>98% of the grid is empty</b>: nobody has watched more than a tiny fraction of all movies. You will compute the exact number in the notebook.</p>
+      <div class="note">This is the whole problem of recommender systems in one sentence: <b>fill in the blanks</b>. Every empty cell is a movie someone has not seen, and we want to guess which ones they would love.</div>
+
+      <h3>3. Fill the gaps with 0, and why that is safe</h3>
+      <p>Empty cells are <code>NaN</code> ("not a number"), and maths with <code>NaN</code> gives <code>NaN</code>. So we replace them with 0: <code>R = R.fillna(0)</code>.</p>
+      <p>Does a 0 not mean "hated it"? For the <b>dot product</b>, it does no harm: 0 times anything is 0, so a movie only adds to <code>a · b</code> when <b>both</b> people rated it. The dot product automatically looks only at movies you have in common.</p>
+      <p>Two things to keep in mind:</p>
+      <ul>
+        <li>The length <code>|a|</code> still uses all of a person's ratings, so someone who rated 500 movies has a long vector. That is fine for cosine, which divides it out.</li>
+        <li>When you <b>average</b> ratings, never include the zeros. A 0 means "did not rate", not "0 stars".</li>
+      </ul>
+
+      <h3>4. Similarity to everyone at once</h3>
+      <p>With 610 users, a Python loop calling <code>cosine</code> 610 times works but is slow and long. NumPy can do all of them in one step. If <code>M</code> is the grid as a NumPy array and <code>u</code> is your row, then <code>M @ u</code> is a list of 610 dot products, one per user (<code>@</code> means matrix multiplication). Divide each by the two lengths and you have 610 cosine similarities.</p>
+      <div class="eng"><div class="f">similarity(you, user i) = (row i · your row) / ( |row i| × |your row| )</div>
+        <ul><li>The top part for every i at once: <code>M @ u</code>.</li><li>The length of every row at once: square every number, add along each row (<code>axis=1</code>), take the square root.</li></ul></div>
+      <p>Then sort, drop yourself (you are always 100% similar to yourself), and keep the top <b>k</b>. These are your <b>neighbours</b>.</p>
+
+      <h3>5. Predict, then recommend</h3>
+      <p>To predict your rating for one movie, take a weighted average of your neighbours' ratings for it, exactly like the Jawan example in tab 4, but <b>only over neighbours who actually rated it</b>. Try changing k on the right.</p>
+      <p>To recommend, do that for <b>every movie you have not rated</b>, then sort by the predicted score and keep the top 10. One extra rule makes a big difference:</p>
+      <div class="note"><b>Ask for enough evidence.</b> If just one neighbour rated an obscure movie 5 stars, its predicted score is 5.0 and it jumps to the top of your list. Requiring at least a few neighbours (say 3) to have rated a movie before recommending it removes most of these flukes.</div>
+      <h3>The whole recipe</h3>
+      <div class="step"><i>1</i><div>Pivot the long table into a user × movie grid; fill empty cells with 0.</div></div>
+      <div class="step"><i>2</i><div>Cosine similarity between you and every other user.</div></div>
+      <div class="step"><i>3</i><div>Keep the top k neighbours.</div></div>
+      <div class="step"><i>4</i><div>For each movie you have not rated, a similarity-weighted average of the neighbours who rated it, if at least a few did.</div></div>
+      <div class="step"><i>5</i><div>Sort and show the top 10.</div></div>
+      <p>This is <b>user-user collaborative filtering</b>: "collaborative" because other people's ratings do the work, "filtering" because it filters thousands of movies down to ten.</p>
+    </div>
+    <div>
+      <div class="card">
+        <h3>How many neighbours?</h3>
+        <p>Aarav's predicted rating for Jawan, using only his <b>k</b> most similar friends.</p>
+        <div class="ctl" style="margin:0 0 6px"><label for="kk">k</label><input id="kk" type="range" min="1" max="3" step="1" value="3"><span id="kkv">3</span></div>
+        <div class="scroll"><table id="ktab"></table></div>
+        <p id="kline"></p>
+        <p class="sample">Small k: you trust only the very closest people, which is noisy. Large k: you start listening to people with different taste. In the notebook you will try values like 10, 30 and 100.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section role="tabpanel" id="t-tasks" class="band">
   <h2>This week's checklist</h2>
   <div class="cards">
@@ -264,20 +327,21 @@ Zoya distance: 2.83 cosine: 0.984</pre>
       </ul>
     </div>
     <div class="card">
-      <h3>Notebook (about 3 hours)</h3>
+      <h3>Notebook (about 3 to 4 hours)</h3>
+      <p><a href="https://colab.research.google.com/github/SS3642/How-Machines-Know-and-Find-What-You-Like/blob/main/Week_1_Taste_as_Vectors/week1_assignment.ipynb" target="_blank" rel="noopener">Open the Week 1 assignment in Colab</a></p>
       <ul>
-        <li>Load MovieLens (small) with pandas, and find the most-rated and best-rated movies</li>
-        <li>Build Recommender A (popularity, with a minimum of 50 ratings)</li>
-        <li>Build Recommender B for one user using cosine similarity</li>
-        <li>Plot a histogram of ratings with plain matplotlib</li>
+        <li>Explore MovieLens with pandas</li>
+        <li>Recommender A: popularity, with a minimum number of ratings</li>
+        <li>Cosine similarity and distance, written yourself</li>
+        <li>Recommender B: user-user collaborative filtering</li>
+        <li>Rate 10 movies yourself and get your own recommendations</li>
       </ul>
     </div>
     <div class="card">
       <h3>Submit</h3>
       <ul>
-        <li>The completed notebook</li>
-        <li>Answers to the 3 questions below</li>
-        <li>One paragraph: a recommendation you got recently that felt wrong, and why</li>
+        <li>Push the completed notebook to the <code>week1/</code> folder of your project repository</li>
+        <li>Your answers to the questions are inside the notebook</li>
       </ul>
     </div>
   </div>
@@ -285,7 +349,6 @@ Zoya distance: 2.83 cosine: 0.984</pre>
   <details><summary>1. Why does cosine say Zoya is like Aarav when distance doesn't?</summary><p>Cosine only looks at direction. Zoya's ratings go up and down in the same places as Aarav's, just smaller. Distance also counts the size of the numbers, so her lower scores look like different taste.</p></details>
   <details><summary>2. Two users rate everything 5 and everything 1. What is their cosine similarity?</summary><p>1. Both vectors point in exactly the same direction (one is 5 times the other). That's a weakness: neither tells us anything about taste. Mean-centering in week 2 fixes it.</p></details>
   <details><summary>3. Why can't "most popular" ever be personal?</summary><p>It uses no information about the person asking, so everyone gets the same list. It still works as a <b>baseline</b> for a new user we know nothing about, which is the cold-start problem.</p></details>
-  <p class="sample">Course and video names are from general knowledge. Check the links before release.</p>
 </section>
 
 </main>
@@ -307,7 +370,7 @@ const sq=r=>[(r[0]+r[1])/2,(r[2]+r[3])/2];
 const $=id=>document.getElementById(id);
 
 /* tabs */
-const tabs=[["t-story","1. The story"],["t-vectors","2. Taste as numbers"],["t-close","3. Measuring close"],["t-rec","4. First recommenders"],["t-words","5. Words too"],["t-code","6. Code"],["t-tasks","7. This week"]];
+const tabs=[["t-story","1. The story"],["t-vectors","2. Taste as numbers"],["t-close","3. Measuring close"],["t-rec","4. First recommenders"],["t-words","5. Words too"],["t-code","6. Code"],["t-scale","7. Real data"],["t-tasks","8. This week"]];
 const tl=$("tabs");
 tl.innerHTML=tabs.map(t=>`<button role="tab" id="b-${t[0]}" aria-controls="${t[0]}">${t[1]}</button>`).join("");
 function show(id){
@@ -377,6 +440,24 @@ function drawWords(){
 ["yx","yy"].forEach(id=>$(id).addEventListener("input",drawPlane));
 const ro1=new ResizeObserver(drawPlane);ro1.observe(plane);
 const ro2=new ResizeObserver(drawWords);ro2.observe(wsvg);
+}
+</script>
+<script>
+{
+const fr = [["Meera", [4, 5, 1, 2], 5], ["Kabir", [1, 1, 5, 4], 2], ["Zoya", [3, 2, 1, 1], 3]];
+const A = [5, 4, 1, 1];
+const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+const cos = (a, b) => dot(a, b) / Math.sqrt(dot(a, a) * dot(b, b));
+const ranked = fr.map(f => ({n: f[0], s: cos(A, f[1]), j: f[2]})).sort((p, q) => q.s - p.s);
+const k = document.getElementById("kk");
+function draw(){
+  const kv = +k.value; document.getElementById("kkv").textContent = kv;
+  let num = 0, den = 0;
+  document.getElementById("ktab").innerHTML = `<tr><th>Neighbour</th><th class="n">Similarity</th><th class="n">Jawan</th><th>Used?</th></tr>` +
+    ranked.map((r, i) => { const on = i < kv; if(on){ num += r.s * r.j; den += r.s; } return `<tr class="${on ? "hl" : ""}"><td>${r.n}</td><td class="n">${r.s.toFixed(3)}</td><td class="n">${r.j}</td><td>${on ? "yes" : "no"}</td></tr>`; }).join("");
+  document.getElementById("kline").innerHTML = `Prediction with k = ${kv}: <b>${(num / den).toFixed(2)}</b> stars.`;
+}
+k.addEventListener("input", draw); draw();
 }
 </script>
 </body>
