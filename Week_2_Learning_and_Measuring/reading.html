@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2: Learning and measuring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Week 2 uses the Week 1 design. VOICE everyday learning: a friendly film-club handout, curious not textbook
+   IDEA a cinema programme: a "ticket" strip of tabs, each tab a reel of the story
+   PICTURE the taste plane: every friend is an arrow; you move your own arrow and see who points your way
+   COLOUR screen red #c8102e dominant band, popcorn yellow #ffcf3a accent, white ground, ink #17120f; night #140d0e
+   TYPE Archivo 800 display + Source Sans 3 text, JetBrains Mono for code
+   LAYOUT laptop: title + picture band in red, tabs strip, one reading column with side figures; phone: stack title, picture, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140d0e);--ink:light-dark(#17120f,#f4ecea);--mute:light-dark(#5d5452,#b9aeac);--red:#c8102e;--redbg:light-dark(#c8102e,#5a0715);--pop:#ffcf3a;--panel:light-dark(#fbf3f1,#211617);--line:light-dark(#e6d9d6,#3a2a2b);--blue:light-dark(#1f4fd8,#7ea0ff);--green:light-dark(#0f8a4b,#5fd498)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:800;margin-bottom:12px}
+h3{font-size:20px;font-weight:800;margin:26px 0 8px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.hero{background:var(--redbg);color:#fff}
+.hero .wrap{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{max-width:34em;color:#ffe9ec}
+.tag{display:inline-block;background:var(--pop);color:#17120f;font-weight:600;padding:2px 10px;border-radius:4px;margin-bottom:14px;font-size:15px}
+.fig{position:relative;min-height:360px;background:#fff1;border-radius:12px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) 2.5em;gap:6px 12px;align-items:center;margin-top:14px;font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:var(--pop)}
+.readout{margin-top:10px;font-size:16px;background:#0003;border-radius:8px;padding:10px 14px}
+.readout b{color:var(--pop)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:auto;padding:8px max(5vw,16px);overflow-x:auto}
+nav button{flex:none;font:600 15px "Source Sans 3",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+nav button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+main{max-width:1240px;margin:auto}
+section[role=tabpanel]{display:none}
+section[role=tabpanel].on{display:block}
+.cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:start}
+.read{max-width:42em}
+.note{background:var(--panel);border-left:4px solid var(--pop);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.eng{background:var(--panel);border-radius:10px;padding:14px 18px;margin:14px 0}
+.eng .f{font:16px "JetBrains Mono",monospace;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+.eng ul{margin:8px 0 0;padding-left:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:color-mix(in srgb,var(--pop) 28%,transparent)}
+.step{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;margin:10px 0}
+.step i{font-style:normal;font-weight:800;font-family:Archivo,sans-serif;background:var(--red);color:#fff;border-radius:50%;width:2em;height:2em;display:grid;place-items:center;font-size:15px}
+pre{background:light-dark(#1b1416,#0b0708);color:#f4ecea;border-radius:10px;padding:16px;overflow-x:auto;font:14px/1.55 "JetBrains Mono",monospace}
+pre .c{color:#ffcf3a}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.card{background:var(--panel);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+.mini{min-height:300px;background:var(--panel)}
+.sample{font-size:14px;color:var(--mute)}
+svg text{font-family:"Source Sans 3",sans-serif;font-size:14px}
+@media(max-width:820px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.btn{font:600 15px "Source Sans 3",sans-serif;color:#fff;background:var(--red);border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">WiDS 2026 · Week 2 of 4</span>
+      <h1>Learning and measuring</h1>
+      <p>Last week we guessed what Aarav would like. This week we ask two harder questions: <b>how do we know a guess is any good</b>, and can a computer <b>discover the kinds of taste</b> people have without being told?</p>
+      <p>Try it: every movie below sits on a map of two hidden taste features. Move your arrow, and the movies it points towards get the highest predicted scores.</p>
+    </div>
+    <div>
+      <div class="fig" id="map" aria-label="Taste map: movies as dots, you as an arrow"><svg></svg></div>
+      <div class="ctl">
+        <label for="ux">Dark ↔ feel-good</label><input id="ux" type="range" min="-1" max="1" step="0.1" value="0.6"><span id="uxv">0.6</span>
+        <label for="uy">Down to earth ↔ mind-bending</label><input id="uy" type="range" min="-1" max="1" step="0.1" value="-0.3"><span id="uyv">-0.3</span>
+      </div>
+      <div class="readout" id="ro"></div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Week 2 sections"><div class="scroll" role="tablist" id="tabs"></div></nav>
+
+<main>
+
+<section role="tabpanel" id="t-centre" class="band">
+  <div class="cols">
+    <div class="read">
+      <h2>Is a 3 good or bad?</h2>
+      <p>Back to the hostel. Last week we predicted Aarav's rating for <b>Jawan</b> as a similarity-weighted average of his friends' ratings, and got about <b>3.64</b>. We ended with a puzzle: Zoya gave Jawan a 3. Is that low or high?</p>
+      <p>For Zoya it is a rave. Her average is 1.75, and she has never given anything above 3. For Meera, whose average is 3, a 3 would be a shrug. <b>The same number means different things coming from different people.</b></p>
+      <p>The fix is one subtraction. Before comparing anyone, subtract each person's own average from their ratings. This is called <b>mean-centring</b>. A positive number now means "liked it more than usual", a negative number "less than usual".</p>
+      <div class="scroll"><table id="cTable"></table></div>
+      <p class="sample">Averages use the four movies everyone rated.</p>
+      <h3>What changes</h3>
+      <p>Compute cosine similarity on the centred rows instead of the raw ones:</p>
+      <div class="scroll"><table id="cSims"></table></div>
+      <p>Two things happen. Zoya is still Aarav's closest match. And <b>Kabir becomes strongly negative</b>: he loves exactly what Aarav dislikes. Raw ratings could never show this, because raw ratings are all positive, so every raw cosine is above 0.</p>
+      <div class="note">Remember the Week 1 check question: someone who rates everything 5 and someone who rates everything 1 have raw cosine 1. After centring both rows are all zeros, and their similarity is 0. That is the honest answer: neither tells us anything about taste.</div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>By the end of this week you can</h3>
+        <ul>
+          <li>Remove each person's harshness or generosity with mean-centring</li>
+          <li>Recommend with item-item similarity, "people who liked this also liked"</li>
+          <li>Measure any recommender on hidden ratings with RMSE and precision@10</li>
+          <li>Train matrix factorisation with gradient descent, and look at what it learned</li>
+          <li>Pick a method to ship, and defend the choice with numbers</li>
+        </ul>
+        <p class="sample">Friends, ratings and the movies on the taste map are made-up sample data.</p>
+      </div>
+      <h3>Aarav and Jawan, centred</h3>
+      <p>Every friend now votes with how far Jawan was from <i>their own</i> average, and we add the result to Aarav's average:</p>
+      <div class="eng"><div class="f">guess = Aarav's avg + Σ(sim × vote) / Σ|sim|</div>
+        <ul><li>vote = their Jawan rating minus their own average</li><li>|sim| means "sim without its sign", so a negative similarity still counts in the bottom</li></ul></div>
+      <div class="scroll"><table id="cPred"></table></div>
+      <p id="cPredTxt"></p>
+    </div>
+  </div>
+</section>
+
+<section role="tabpanel" id="t-items" class="band">
+  <div class="cols">
+    <div class="read">
+      <h2>Turn the table sideways</h2>
+      <p>So far we compared <b>people</b>: rows of the table. We can just as well compare <b>movies</b>: columns. Two movies are similar if the same people rate them above and below their usual level together.</p>
+      <p>This is <b>item-item collaborative filtering</b>, the "customers who bought this also bought" idea that Amazon made famous.</p>
+      <p>To guess Aarav's rating for Jawan, look at the movies <i>Aarav</i> has already rated, and ask how much each one moves together with Jawan. Only Meera, Kabir and Zoya have seen Jawan, so the columns are compared on those three people, centred as before:</p>
+      <div class="scroll"><table id="iSims"></table></div>
+      <p>Jawan moves with 3 Idiots and Dangal, and against the two sci-fi films. Aarav loved 3 Idiots and Dangal, so:</p>
+      <div class="eng"><div class="f">guess = Aarav's avg + Σ(sim × his centred rating) / Σ sim</div>
+        <ul><li>the sums run over movies Aarav rated that are <b>positively</b> similar to Jawan</li><li>in practice we keep only the k most similar ones, for example k = 20</li></ul></div>
+      <p id="iPredTxt"></p>
+    </div>
+    <div>
+      <h3>Why bother, if user-user works?</h3>
+      <div class="cards">
+        <div class="card"><h3>Movies change slowly</h3><p>A person's taste shifts with every rating. A movie's ratings are spread over hundreds of people, so its neighbours barely change. Sites compute the movie x movie table once, overnight.</p></div>
+        <div class="card"><h3>Easy to explain</h3><p>"Because you liked Dangal" is a reason a person can check. "Because user 4,182 is similar to you" is not.</p></div>
+        <div class="card"><h3>The catch</h3><p>The table has one row and one column per movie. With 10,000 movies that is 100 million numbers. In the notebook we keep only movies with at least 10 ratings.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section role="tabpanel" id="t-measure" class="band">
+  <div class="cols">
+    <div class="read">
+      <h2>Hide some answers, then check</h2>
+      <p>We now have three guesses for Aarav and Jawan: 3.64, 4.07 and 4.49. Which method is best? Arguing will not settle it. We need a test.</p>
+      <p>The trick every ML project uses: <b>hide some ratings you already know</b>. Let each method learn from the rest, ask it to predict the hidden ones, and compare. The ratings it learns from are the <b>training set</b>; the hidden ones are the <b>test set</b>.</p>
+      <div class="note">Never test on the training ratings. A method that simply memorised them would look perfect and still be useless on anything new. Tab 5 shows this happening.</div>
+      <h3>Score 1: RMSE, how wrong are the numbers?</h3>
+      <div class="eng"><div class="f">RMSE = √( average of (true rating − guess)² )</div>
+        <ul><li>subtract each guess from the truth, square the gaps so misses in both directions count, average them, take the square root</li><li>it is in stars: an RMSE of 0.9 means a typical guess is off by about 0.9 stars</li><li>lower is better</li></ul></div>
+      <p>Here four ratings are hidden from the hostel table, and two simple methods guess them from the rest: the movie's average, and the person's own average.</p>
+      <div class="scroll"><table id="rmseT"></table></div>
+      <p id="rmseTxt"></p>
+    </div>
+    <div>
+      <h3>Score 2: precision@10, is the top of the list right?</h3>
+      <p>Nobody sees predicted ratings. People see a list. So also ask: of the 10 movies we would put at the top, how many did the person actually like?</p>
+      <div class="eng"><div class="f">precision@10 = (hits in your top 10) / 10</div>
+        <ul><li>candidates: movies the person did not rate in the training set</li><li>a "hit" is a hidden test movie they rated 4 or more</li><li>average it over all users; higher is better</li></ul></div>
+      <p>Example with a top 5: we recommend A, B, C, D, E, and the person's hidden liked movies are B, E and F. Two hits, so precision@5 = 2/5 = <b>0.4</b>. F was missed, but precision only looks at what we showed.</p>
+      <div class="note">Precision numbers look small, often around 0.05 to 0.2. That is normal: a recommendation only counts if the person happened to rate it in the hidden set. A movie they would love but never rated counts as a miss. Compare methods with each other, not with 1.</div>
+      <h3>One leaderboard</h3>
+      <p>In the notebook every method gets both scores on the same hidden ratings. They do not always agree, and working out why is part of the assignment.</p>
+    </div>
+  </div>
+</section>
+
+<section role="tabpanel" id="t-factors" class="band">
+  <div class="cols">
+    <div class="read">
+      <h2>Hidden taste features</h2>
+      <p>In Week 1 we squeezed each friend into two numbers by hand: how much they like drama-comedy and how much they like sci-fi. A prediction was then a <b>dot product</b>: your taste vector times the movie's vector.</p>
+      <p>But we had to invent those two features and say which movies belong to which. <b>Matrix factorisation</b> learns them instead. Give every user a short vector of numbers <code>p</code>, give every movie one too, <code>q</code>, and choose all of them so that</p>
+      <div class="eng"><div class="f">guess(user, movie) = overall average + user bias + movie bias + p · q</div>
+        <ul><li><b>user bias</b>: how generous this user is (Zoya's would be negative)</li><li><b>movie bias</b>: how well liked this movie is by everyone</li><li><b>p · q</b>: how well this user's taste matches this movie, the dot product from Week 1</li></ul></div>
+      <p>The name comes from the table. The full user x movie table is approximated by multiplying a tall thin table (one row per user) by a wide thin one (one column per movie). "Factorising" just means splitting into a product.</p>
+      <p>The map at the top is what this looks like with 2 features. Every movie is a dot, you are an arrow, and your predicted score for a movie is high when your arrow points towards it and its dot is far from the centre.</p>
+      <div class="note">On the map the two features have names. A trained model's features do not: nobody tells it about genres. In the notebook you will look at the movies at both ends of each learned feature and try to guess what it captures. Often it is a genre, sometimes it is "old classic vs recent blockbuster", sometimes it is nothing you can name.</div>
+    </div>
+    <div>
+      <h3>Why only a few numbers per user?</h3>
+      <p>610 users and 2,000 movies make about 1.2 million cells, almost all empty. With 20 features we store 20 × (610 + 2,000) ≈ 52,000 numbers. The model cannot remember every rating, so it is <b>forced to find patterns</b> that many people share. Those patterns are what let it fill in the empty cells.</p>
+      <h3>How are the numbers chosen?</h3>
+      <p>Start them all random and small. Then nudge every number, again and again, in the direction that makes the guesses on the training ratings a little less wrong. That nudging is <b>gradient descent</b>, next tab.</p>
+      <div class="note">Weeks 3 and 4 run on the same idea. A language model also stores every word as a vector of learned numbers, an <b>embedding</b>, trained by gradient descent. This week you train your first embeddings.</div>
+    </div>
+  </div>
+</section>
+
+<section role="tabpanel" id="t-descent" class="band">
+  <div class="cols">
+    <div class="read">
+      <h2>Learning means walking downhill</h2>
+      <p>Start small. What single number best guesses all of Aarav's ratings, 5, 4, 1 and 1? Measure how wrong a guess <code>m</code> is by the average squared error, called the <b>loss</b>. Plot the loss for every possible <code>m</code> and you get a valley.</p>
+      <p>Gradient descent finds the bottom without seeing the whole valley. Stand somewhere, feel the <b>slope</b> under your feet, and step downhill. A steep slope means you are far away, so the step is big; near the bottom the slope flattens and the steps shrink.</p>
+      <div class="eng"><div class="f">new guess = old guess − learning rate × slope</div>
+        <ul><li><b>slope</b>: how fast the loss changes if the guess moves a little; here it is 2 × (m − 2.75)</li><li><b>learning rate</b>: how big a step to take for a given slope</li></ul></div>
+      <p>Press <b>Step</b> a few times. Then try a learning rate of 0.9, and one above 1.</p>
+      <div class="note">The bottom is at 2.75, Aarav's average. Gradient descent did not know that; it found it by walking. For matrix factorisation there is no formula for the answer, so walking is the only way.</div>
+    </div>
+    <div>
+      <div class="fig mini" id="gd" aria-label="Gradient descent on a loss valley"><svg></svg></div>
+      <div class="ctl">
+        <label for="lr">Learning rate</label><input id="lr" type="range" min="0.05" max="1.05" step="0.05" value="0.1"><span id="lrv">0.10</span>
+      </div>
+      <p><button class="btn" id="gdStep" type="button">Step</button> <button class="btn" id="gdTen" type="button">10 steps</button> <button class="btn" id="gdReset" type="button">Reset</button></p>
+      <p id="gdTxt"></p>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="read">
+      <h3>The same walk, with thousands of numbers</h3>
+      <p>Matrix factorisation has a valley with tens of thousands of directions, one per number in all the <code>p</code>s, <code>q</code>s and biases. Two changes make the walk practical:</p>
+      <div class="step"><i>1</i><div><b>One rating at a time.</b> Instead of measuring the slope over all 70,000 training ratings before each step, take a single rating, see how wrong the guess is, and nudge only the numbers that took part: that user's and that movie's. Shuffle the ratings and go through all of them once: that is one <b>epoch</b>. This is <b>stochastic</b> gradient descent (SGD), "stochastic" meaning random order.</div></div>
+      <div class="step"><i>2</i><div><b>A small pull towards 0.</b> Every nudge also shrinks the numbers slightly, controlled by <code>reg</code> (regularisation). Without it, a user with three ratings gets extreme numbers that fit those three perfectly and nothing else.</div></div>
+      <p>For one rating the update reads, in words:</p>
+      <div class="eng"><div class="f">error = true rating − guess</div>
+        <ul><li>user bias moves by lr × (error − reg × user bias)</li><li>the user's vector moves towards the movie's vector, more if the error is big: lr × (error × q − reg × p)</li><li>the movie's vector moves towards the user's vector the same way</li></ul></div>
+    </div>
+    <div>
+      <h3>When learning goes too far</h3>
+      <p>Watch the training error in the notebook: it keeps falling, epoch after epoch. The test error falls at first, then stops improving or gets worse. The model has started to <b>memorise</b> quirks of the training ratings instead of learning patterns. This is <b>overfitting</b>, and the train/test split from tab 3 is how you catch it.</p>
+      <p>You will measure the gap yourself, with and without <code>reg</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section role="tabpanel" id="t-cold" class="band">
+  <div class="read">
+    <h2>The new user problem</h2>
+    <p>A first-year joins the hostel group and has rated nothing. Or a new movie releases on Friday and nobody has rated it yet. Every collaborative method learns from ratings, so with no ratings it has nothing to work with. This is the <b>cold-start problem</b>.</p>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Method</th><th>New user, 0 ratings</th><th>New movie, 0 ratings</th></tr>
+    <tr><td>Popularity</td><td>Works: the same list for everyone</td><td>Cannot rank it until a few people rate it</td></tr>
+    <tr><td>User-user</td><td>No row to compare, so no neighbours</td><td>No neighbour has rated it</td></tr>
+    <tr><td>Item-item</td><td>Nothing they rated to start from</td><td>Its column is empty, so it is similar to nothing</td></tr>
+    <tr><td>Matrix factorisation</td><td>Their vector was never trained; only the overall average is left</td><td>Same: no vector, no bias</td></tr>
+  </table></div>
+  <div class="cols">
+    <div class="read">
+      <h3>What real sites do</h3>
+      <ul>
+        <li><b>Ask.</b> Show a new user a few popular movies to rate first. After 10 ratings, collaborative methods start working.</li>
+        <li><b>Start with popularity</b>, then switch once there is enough data.</li>
+        <li><b>Use content.</b> A new movie has no ratings, but it has a description, a genre and a cast. If we can turn its <b>description into a vector</b>, we can find movies like it from day one.</li>
+      </ul>
+    </div>
+    <div class="note">That last idea is Week 3: turning text into vectors. It also lets a user describe what they want in words, which is where the final project's chat recommender starts.</div>
+  </div>
+</section>
+
+<section role="tabpanel" id="t-code" class="band">
+  <div class="cols">
+    <div class="read">
+      <h2>The same thing in Python</h2>
+      <p>Mean-centring, user-user and item-item on the hostel data. Run it in Colab and check that the numbers match tabs 1 and 2.</p>
+<pre><span class="c"># Week 2 starter: mean-centring and item-item on the hostel data</span>
+import numpy as np
+import pandas as pd
+
+<span class="c"># Rows are friends, columns movies; NaN means &quot;has not seen it&quot;</span>
+ratings = pd.DataFrame(
+    [[5, 4, 1, 1, np.nan],
+     [4, 5, 1, 2, 5],
+     [1, 1, 5, 4, 2],
+     [3, 2, 1, 1, 3]],
+    index=[&quot;Aarav&quot;, &quot;Meera&quot;, &quot;Kabir&quot;, &quot;Zoya&quot;],
+    columns=[&quot;3 Idiots&quot;, &quot;Dangal&quot;, &quot;Interstellar&quot;, &quot;Inception&quot;, &quot;Jawan&quot;])
+
+four = ratings.iloc[:, :4]                    <span class="c"># the four movies everyone rated</span>
+means = four.mean(axis=1)                     <span class="c"># each friend&#x27;s own average</span>
+centred = four.sub(means, axis=0)             <span class="c"># subtract it from their row</span>
+
+
+def cosine(a, b):
+    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
+
+
+<span class="c"># User-user, centred: friends vote with how far Jawan is from THEIR average</span>
+aarav = centred.loc[&quot;Aarav&quot;].values
+top, bottom = 0.0, 0.0
+for name in [&quot;Meera&quot;, &quot;Kabir&quot;, &quot;Zoya&quot;]:
+    sim = cosine(aarav, centred.loc[name].values)
+    vote = ratings.loc[name, &quot;Jawan&quot;] - means[name]
+    print(name, &quot;similarity:&quot;, round(sim, 3), &quot;vote:&quot;, round(vote, 2))
+    top += sim * vote
+    bottom += abs(sim)
+print(&quot;User-user guess for Aarav:&quot;, round(means[&quot;Aarav&quot;] + top / bottom, 2))
+
+<span class="c"># Item-item: how much does each movie move together with Jawan?</span>
+seen = [&quot;Meera&quot;, &quot;Kabir&quot;, &quot;Zoya&quot;]
+jawan = (ratings.loc[seen, &quot;Jawan&quot;] - means[seen]).values
+top, bottom = 0.0, 0.0
+for movie in four.columns:
+    sim = cosine(centred.loc[seen, movie].values, jawan)
+    print(movie, &quot;similarity to Jawan:&quot;, round(sim, 3))
+    if sim &gt; 0:                               <span class="c"># only movies that move WITH Jawan</span>
+        top += sim * centred.loc[&quot;Aarav&quot;, movie]
+        bottom += sim
+print(&quot;Item-item guess for Aarav:&quot;, round(means[&quot;Aarav&quot;] + top / bottom, 2))</pre>
+    </div>
+    <div>
+      <h3>Expected output</h3>
+<pre>Meera similarity: 0.886 vote: 2.0
+Kabir similarity: -0.961 vote: -0.75
+Zoya similarity: 0.971 vote: 1.25
+User-user guess for Aarav: 4.07
+3 Idiots similarity to Jawan: 0.831
+Dangal similarity to Jawan: 0.851
+Interstellar similarity to Jawan: -0.863
+Inception similarity to Jawan: -0.886
+Item-item guess for Aarav: 4.49</pre>
+      <h3>Try changing</h3>
+      <ul>
+        <li>Make Zoya rate Jawan 2 instead of 3. Which guess moves more, user-user or item-item, and why?</li>
+        <li>Remove the line <code>if sim > 0:</code>. What happens to the item-item guess?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section role="tabpanel" id="t-real" class="band">
+  <div class="read">
+    <h2>How the notebook is organised</h2>
+    <p>The notebook builds four methods on MovieLens and puts them on one leaderboard. Five practical things, in the order you meet them.</p>
+    <h3>1. Fewer movies</h3>
+    <p>Movies with fewer than 10 ratings are dropped. That leaves about 2,000 movies (Week 1 had about 9,700) and most of the ratings. Rarely rated movies say almost nothing about taste, and the movie x movie similarity table drops from almost 100 million numbers to about 4 million, which fits in Colab.</p>
+    <h3>2. One fixed split</h3>
+    <p>For <b>every user</b>, 20% of their ratings are hidden in <code>test</code>. Splitting per user means everyone keeps some training ratings, so no one is a complete stranger to the methods. The random seed is fixed, so all of you get exactly the same split and your leaderboard numbers can be compared.</p>
+    <h3>3. Row and column numbers instead of ids</h3>
+    <p>The training ratings become a NumPy grid <code>R</code> (users x movies, 0 = no rating) and a mask <code>M</code>, which is <code>True</code> where a real rating exists. Row <code>r</code> is user <code>USERS[r]</code> and column <code>c</code> is movie <code>MOVIES[c]</code>; the dictionaries <code>uidx</code> and <code>midx</code> go the other way. The mask matters: an average must never include the zeros.</p>
+    <h3>4. Every method is a function</h3>
+    <p>To go on the leaderboard, a method must be a function that takes a user's row number and returns a score for <b>every</b> movie. A given helper, <code>evaluate</code>, then reads the scores at the hidden ratings for RMSE, and takes the 10 best unseen movies for precision@10, using the two functions you write first.</p>
+    <p>Writing methods this way forces whole-array NumPy: one user's scores for 2,000 movies come from a couple of matrix products, not a loop over movies. The same habit made Week 1's similarity to every user fast.</p>
+    <h3>5. Reading the leaderboard</h3>
+    <ul>
+      <li>Typical RMSE on MovieLens is somewhere between 0.85 and 1.0 stars. Differences of 0.02 to 0.05 are real improvements.</li>
+      <li>Precision@10 is small for every method, for the reason in tab 3. Look at which method is higher, not at the size.</li>
+      <li>If two methods swap places between RMSE and precision, that is not a bug. Say why in Part 8.</li>
+      <li>Matrix factorisation trains in pure Python, one rating at a time, so it takes about half a minute. That is the price of writing it yourself; libraries do the same loop in compiled code.</li>
+    </ul>
+  </div>
+</section>
+
+<section role="tabpanel" id="t-tasks" class="band">
+  <h2>This week's checklist</h2>
+  <div class="cols">
+    <div class="read">
+      <h3>Watch and read (about 2 to 3 hours)</h3>
+      <ul>
+        <li>StatQuest: <a href="https://www.youtube.com/watch?v=sDv4f4s2SB8">Gradient Descent, Step-by-Step</a> (24 min) and <a href="https://www.youtube.com/watch?v=vMh0zPT0tLI">Stochastic Gradient Descent</a> (11 min)</li>
+        <li>Google for Developers, Recommendation Systems: <a href="https://developers.google.com/machine-learning/recommendation/collaborative/basics">Collaborative filtering basics</a> and <a href="https://developers.google.com/machine-learning/recommendation/collaborative/matrix">Matrix factorization</a></li>
+        <li>Optional: <a href="http://www.mmds.org/">Mining of Massive Datasets</a>, chapter 9 (recommendation systems)</li>
+      </ul>
+      <h3>Notebook (about 3 to 4 hours)</h3>
+      <ul>
+        <li><a href="https://colab.research.google.com/github/SS3642/How-Machines-Know-and-Find-What-You-Like/blob/main/Week_2_Learning_and_Measuring/week2_assignment.ipynb">Open the Week 2 assignment in Colab</a></li>
+        <li>RMSE and precision@k, written yourself</li>
+        <li>Popularity baseline, then mean-centred user-user</li>
+        <li>Item-item collaborative filtering</li>
+        <li>Matrix factorisation trained with SGD, and what its factors capture</li>
+        <li>One leaderboard, and which method you would ship</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Submit</h3>
+      <ul>
+        <li>Push the completed notebook to the <code>week2/</code> folder of your project repository</li>
+        <li>Your answers to the questions are inside the notebook</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Check yourself</h3>
+  <details><summary>1. Kabir's centred similarity to Aarav is −0.96, and Kabir rated Jawan below his average. Does that push Aarav's guess up or down?</summary><p>Up. A negative similarity times a negative vote is positive: Kabir has opposite taste, and he disliked Jawan, which is evidence Aarav will like it.</p></details>
+  <details><summary>2. A method gets RMSE 0.20 on the training ratings and 1.10 on the test ratings. What happened?</summary><p>It memorised the training ratings (overfitting). Only the test number says how it will do on new ratings, and 1.10 is worse than what the popularity baseline usually manages.</p></details>
+  <details><summary>3. In the gradient descent picture, what goes wrong with a learning rate of 1.05?</summary><p>Each step jumps past the bottom and lands higher up the other side than it started, so the guesses swing further out every step instead of settling.</p></details>
+  <details><summary>4. Why can matrix factorisation not recommend a movie released today?</summary><p>The movie has no ratings, so its vector and bias were never trained. Its score is just the overall average plus whatever its random starting numbers were. It needs ratings, or another source of information such as its description (Week 3).</p></details>
+</section>
+
+</main>
+
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const f2=x=>x.toFixed(2), f3=x=>x.toFixed(3);
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const len=a=>Math.sqrt(dot(a,a));
+const cos=(a,b)=>{const d=len(a)*len(b);return d?dot(a,b)/d:0};
+const NS="http://www.w3.org/2000/svg";
+const el=(tag,attrs,txt)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e};
+
+/* data: the hostel friends from Week 1, plus Jawan */
+const movies=["3 Idiots","Dangal","Interstellar","Inception"];
+const friends=[
+ {n:"Aarav",r:[5,4,1,1],jawan:null},
+ {n:"Meera",r:[4,5,1,2],jawan:5},
+ {n:"Kabir",r:[1,1,5,4],jawan:2},
+ {n:"Zoya",r:[3,2,1,1],jawan:3}];
+friends.forEach(f=>{f.mu=f.r.reduce((s,v)=>s+v,0)/4;f.c=f.r.map(v=>v-f.mu)});
+const A=friends[0], others=friends.slice(1);
+
+/* tabs */
+const tabs=[["t-centre","1. Is a 3 good?"],["t-items","2. Movies like this"],["t-measure","3. Measuring"],["t-factors","4. Hidden taste"],["t-descent","5. Walking downhill"],["t-cold","6. Cold start"],["t-code","7. Code"],["t-real","8. Real data"],["t-tasks","9. This week"]];
+const tl=$("tabs");
+tl.innerHTML=tabs.map(t=>`<button role="tab" id="b-${t[0]}" aria-controls="${t[0]}">${t[1]}</button>`).join("");
+function show(id){
+  if(!tabs.some(t=>t[0]===id))id=tabs[0][0];
+  tabs.forEach(t=>{$(t[0]).classList.toggle("on",t[0]===id);$("b-"+t[0]).setAttribute("aria-selected",t[0]===id)});
+  if(id==="t-descent")drawGD();
+}
+tl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.id.slice(2);show(id);try{history.replaceState(null,"","#"+id.slice(2))}catch(err){}});
+tl.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const bs=[...tl.querySelectorAll("button")];let i=bs.findIndex(b=>b.getAttribute("aria-selected")==="true");i=(i+(e.key==="ArrowRight"?1:bs.length-1))%bs.length;bs[i].focus();bs[i].click()});
+const fromHash=()=>show("t-"+(location.hash.slice(1)||"centre"));
+window.addEventListener("hashchange",fromHash);
+
+/* tab 1: centring */
+const sgn=x=>(x>0?"+":"")+f2(x);
+$("cTable").innerHTML=`<tr><th>Friend</th>${movies.map(m=>`<th class="n">${m}</th>`).join("")}<th class="n">Average</th></tr>`+
+  friends.map(f=>`<tr><td>${f.n}</td>${f.r.map((v,i)=>`<td class="n">${v} <span class="sample">(${sgn(f.c[i])})</span></td>`).join("")}<td class="n"><b>${f2(f.mu)}</b></td></tr>`).join("");
+$("cSims").innerHTML=`<tr><th>Aarav vs</th><th class="n">Raw cosine (Week 1)</th><th class="n">Centred cosine</th></tr>`+
+  others.map(f=>`<tr><td>${f.n}</td><td class="n">${f3(cos(A.r,f.r))}</td><td class="n">${f3(cos(A.c,f.c))}</td></tr>`).join("");
+let num=0,den=0;
+const prow=others.map(f=>{const s=cos(A.c,f.c),v=f.jawan-f.mu;num+=s*v;den+=Math.abs(s);return `<tr><td>${f.n}</td><td class="n">${f3(s)}</td><td class="n">${f.jawan} − ${f2(f.mu)} = ${sgn(v)}</td><td class="n">${sgn(s*v)}</td></tr>`});
+$("cPred").innerHTML=`<tr><th>Friend</th><th class="n">Sim</th><th class="n">Vote</th><th class="n">Sim × vote</th></tr>`+prow.join("")+`<tr class="hl"><td>Total</td><td class="n">Σ|sim| = ${f3(den)}</td><td></td><td class="n">${sgn(num)}</td></tr>`;
+const uuGuess=A.mu+num/den;
+$("cPredTxt").innerHTML=`Guess = ${f2(A.mu)} + ${f2(num)} / ${f3(den)} = <b>${f2(uuGuess)}</b>, up from 3.64. Look at Kabir: negative similarity times a negative vote gives a <b>positive</b> push. He has opposite taste and he disliked Jawan, which is a point in Jawan's favour for Aarav.`;
+
+/* tab 2: item-item */
+const seen=others;
+const jv=seen.map(f=>f.jawan-f.mu);
+let inum=0,iden=0;
+const irows=movies.map((m,i)=>{const col=seen.map(f=>f.c[i]);const s=cos(col,jv);if(s>0){inum+=s*A.c[i];iden+=s}
+  return `<tr class="${s>0?'hl':''}"><td>${m}</td><td class="n">${col.map(sgn).join(", ")}</td><td class="n">${f3(s)}</td><td class="n">${sgn(A.c[i])}</td></tr>`});
+$("iSims").innerHTML=`<tr><th>Movie</th><th class="n">Meera, Kabir, Zoya (centred)</th><th class="n">Similarity to Jawan</th><th class="n">Aarav (centred)</th></tr>`+
+  `<tr><td>Jawan</td><td class="n">${jv.map(sgn).join(", ")}</td><td class="n">1</td><td class="n">?</td></tr>`+irows.join("");
+$("iPredTxt").innerHTML=`Using the two highlighted movies: guess = ${f2(A.mu)} + ${f2(inum)} / ${f3(iden)} = <b>${f2(A.mu+inum/iden)}</b>. Three methods, three answers: 3.64, ${f2(uuGuess)} and ${f2(A.mu+inum/iden)}. Which is right? Tab 3.`;
+
+/* tab 3: RMSE on four hidden ratings */
+const grid={Aarav:[5,4,1,1,null],Meera:[4,5,1,2,5],Kabir:[1,1,5,4,2],Zoya:[3,2,1,1,3]};
+const cols5=[...movies,"Jawan"];
+const hidden=[["Aarav",1],["Meera",0],["Kabir",3],["Zoya",4]];
+const isHidden=(n,j)=>hidden.some(h=>h[0]===n&&h[1]===j);
+const trainVals=(pred)=>Object.entries(grid).flatMap(([n,r])=>r.map((v,j)=>[n,j,v])).filter(([n,j,v])=>v!=null&&!isHidden(n,j)&&pred(n,j));
+const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+let eA=0,eB=0;
+const rr=hidden.map(([n,j])=>{const truth=grid[n][j];
+  const ga=avg(trainVals((nn,jj)=>jj===j).map(x=>x[2]));
+  const gb=avg(trainVals((nn,jj)=>nn===n).map(x=>x[2]));
+  eA+=(truth-ga)**2;eB+=(truth-gb)**2;
+  return `<tr><td>${n}, ${cols5[j]}</td><td class="n">${truth}</td><td class="n">${f2(ga)}</td><td class="n">${f2(gb)}</td></tr>`});
+const rA=Math.sqrt(eA/4),rB=Math.sqrt(eB/4);
+$("rmseT").innerHTML=`<tr><th>Hidden rating</th><th class="n">Truth</th><th class="n">Movie's average</th><th class="n">Person's average</th></tr>`+rr.join("")+
+  `<tr class="hl"><td>RMSE</td><td></td><td class="n">${f2(rA)}</td><td class="n">${f2(rB)}</td></tr>`;
+$("rmseTxt").innerHTML=`The averages are computed from the visible ratings only. On these four, the ${rA<rB?"movie's":"person's"} average is less wrong: its typical miss is about ${f2(Math.min(rA,rB))} stars against ${f2(Math.max(rA,rB))}. Four ratings is far too few to trust; the notebook uses about 18,000.`;
+
+/* hero: taste map */
+const MAP=[["3 Idiots",0.9,-0.4],["Dangal",0.7,-0.8],["ZNMD",0.8,-0.2],["PK",0.6,0.5],["Interstellar",0.1,0.95],["Inception",-0.4,0.9],["The Dark Knight",-0.85,0.3],["Andhadhun",-0.7,-0.3],["Jawan",0.25,-0.65]];
+const score=(u,m)=>Math.min(5,Math.max(0.5,3+2*(u[0]*m[1]+u[1]*m[2])));
+function drawMap(){
+  const box=$("map"), svg=box.querySelector("svg"), W=box.clientWidth||520, H=box.clientHeight||360;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML="";
+  const pad=34, cx=W/2, cy=H/2, sx=(W/2-pad), sy=(H/2-pad);
+  const X=v=>cx+v*sx, Y=v=>cy-v*sy;
+  svg.append(el("line",{x1:pad,y1:cy,x2:W-pad,y2:cy,stroke:"#fff6",["stroke-width"]:1}));
+  svg.append(el("line",{x1:cx,y1:pad,x2:cx,y2:H-pad,stroke:"#fff6",["stroke-width"]:1}));
+  svg.append(el("text",{x:W-pad,y:cy-8,fill:"#ffe9ec","text-anchor":"end"},"feel-good →"));
+  svg.append(el("text",{x:pad,y:cy-8,fill:"#ffe9ec"},"← dark"));
+  svg.append(el("text",{x:cx-8,y:pad-12,fill:"#ffe9ec","text-anchor":"end"},"↑ mind-bending"));
+  svg.append(el("text",{x:cx-8,y:H-pad+24,fill:"#ffe9ec","text-anchor":"end"},"↓ down to earth"));
+  const u=[+$("ux").value,+$("uy").value];
+  const ranked=MAP.map(m=>[m,score(u,m)]).sort((a,b)=>b[1]-a[1]);
+  const top3=new Set(ranked.slice(0,3).map(r=>r[0][0]));
+  MAP.forEach(m=>{const t=top3.has(m[0]);
+    svg.append(el("circle",{cx:X(m[1]),cy:Y(m[2]),r:t?8:6,fill:t?"#ffcf3a":"#ffffff",stroke:"#17120f","stroke-width":1}));
+    svg.append(el("text",{x:X(m[1])+(m[1]>0.5?-10:10),y:Y(m[2])-10,fill:"#fff","text-anchor":m[1]>0.5?"end":"start","font-weight":t?"600":"400"},m[0]));});
+  const defs=el("defs",{});svg.append(defs);defs.innerHTML=`<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#ffcf3a"/></marker>`;
+  svg.append(el("line",{x1:cx,y1:cy,x2:X(u[0]),y2:Y(u[1]),stroke:"#ffcf3a","stroke-width":4,"marker-end":"url(#ah)"}));
+  svg.append(el("text",{x:(cx+X(u[0]))/2,y:(cy+Y(u[1]))/2-10,fill:"#ffcf3a","font-weight":"600","text-anchor":"middle"},"you"));
+  $("uxv").textContent=u[0].toFixed(1);$("uyv").textContent=u[1].toFixed(1);
+  $("ro").innerHTML=`Your top 3: `+ranked.slice(0,3).map(r=>`<b>${r[0][0]}</b> (${f2(r[1])})`).join(", ")+`. Bottom: ${ranked[ranked.length-1][0][0]} (${f2(ranked[ranked.length-1][1])}).<br><span style="font-size:14px">score = 3 + 2 × (your arrow · the movie's dot), kept between 0.5 and 5</span>`;
+}
+["ux","uy"].forEach(id=>$(id).addEventListener("input",drawMap));
+
+/* tab 5: gradient descent on the valley of Aarav's ratings */
+const RS=[5,4,1,1], MEAN=2.75;
+const loss=m=>avg(RS.map(r=>(r-m)**2));
+const slope=m=>2*(m-MEAN);
+let path=[0.5];
+function drawGD(){
+  const box=$("gd"), svg=box.querySelector("svg"), W=box.clientWidth||460, H=box.clientHeight||300;
+  if(!W)return;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML="";
+  const L=46,R=14,T=14,B=40, x0=-0.5,x1=6, y1=16;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R), Y=v=>H-B-Math.min(v,y1)/y1*(H-T-B);
+  const ink=getComputedStyle(document.body).color;
+  svg.append(el("line",{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:ink,"stroke-opacity":0.4}));
+  svg.append(el("line",{x1:L,y1:T,x2:L,y2:H-B,stroke:ink,"stroke-opacity":0.4}));
+  for(let t=0;t<=6;t++){svg.append(el("text",{x:X(t),y:H-B+18,fill:ink,"text-anchor":"middle"},t))}
+  svg.append(el("text",{x:(W+L)/2,y:H-6,fill:ink,"text-anchor":"middle"},"guess m"));
+  svg.append(el("text",{x:12,y:(H-B)/2,fill:ink,transform:`rotate(-90 12 ${(H-B)/2})`,"text-anchor":"middle"},"loss"));
+  let d="";for(let i=0;i<=120;i++){const m=x0+(x1-x0)*i/120;d+=(i?"L":"M")+X(m).toFixed(1)+","+Y(loss(m)).toFixed(1)}
+  svg.append(el("path",{d,fill:"none",stroke:"var(--blue)","stroke-width":2.5}));
+  const vis=path.filter(m=>m>=x0-1&&m<=x1+1);
+  let pd="";path.forEach((m,i)=>{const cxm=Math.max(x0,Math.min(x1,m));pd+=(i?"L":"M")+X(cxm).toFixed(1)+","+Y(loss(m)).toFixed(1)});
+  svg.append(el("path",{d:pd,fill:"none",stroke:"var(--red)","stroke-width":1.5,"stroke-dasharray":"4 3"}));
+  path.forEach((m,i)=>{if(m<x0||m>x1)return;svg.append(el("circle",{cx:X(m),cy:Y(loss(m)),r:i===path.length-1?6:3.5,fill:i===path.length-1?"var(--red)":"var(--mute)"}))});
+  const m=path[path.length-1];
+  const blown=Math.abs(m-MEAN)>20;
+  $("gdTxt").innerHTML=blown?`After ${path.length-1} steps the guess is ${m.toExponential(2)}. <b>It blew up:</b> every step overshoots the bottom by more than it started.`:
+    `Step ${path.length-1}: guess m = <b>${f3(m)}</b>, loss = ${f3(loss(m))}, slope = ${f3(slope(m))}. The bottom is at 2.75 with loss ${f3(loss(MEAN))}.`;
+  $("lrv").textContent=(+$("lr").value).toFixed(2);
+}
+function stepGD(n){for(let i=0;i<n;i++){const m=path[path.length-1];if(Math.abs(m)>1e6)break;path.push(m-(+$("lr").value)*slope(m))}drawGD()}
+$("gdStep").addEventListener("click",()=>stepGD(1));
+$("gdTen").addEventListener("click",()=>stepGD(10));
+$("gdReset").addEventListener("click",()=>{path=[0.5];drawGD()});
+$("lr").addEventListener("input",()=>{path=[0.5];drawGD()});
+
+window.addEventListener("resize",()=>{drawMap();drawGD()});
+fromHash();
+drawMap();
+}
+
+</script>
+</body>
+</html>

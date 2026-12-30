@@ -29,7 +29,7 @@ Expected load: about 3 hours of reading or videos plus 3 to 4 hours of notebook 
 |---|---|---|
 | [0](Week_0_Toolkit) | Your Python toolkit | Movie Night Manager: functions, classes, NumPy, pandas and charts on your own ratings |
 | [1](Week_1_Taste_as_Vectors) | Taste as vectors | Popularity and "friends like you" recommenders |
-| [2](Week_2_Learning_and_Measuring) | Learning and measuring | Item-item CF and SVD, compared on one leaderboard |
+| [2](Week_2_Learning_and_Measuring) | Learning and measuring | Item-item CF and matrix factorisation, compared on one leaderboard |
 | [3](Week_3_Text_as_Vectors_and_Search) | Text as vectors and search | Bigram model, semantic "more like this" search |
 | [4](Week_4_RAG_and_Final_Build) | RAG and the final build | Chat recommender app with Streamlit or Gradio |
 
@@ -74,11 +74,21 @@ Each mentee keeps one public GitHub repository for the project, with one folder 
 | [Google, Recommendation systems overview](https://developers.google.com/machine-learning/recommendation/overview/types) | Read | 15 min | The big picture: candidate generation, scoring, re-ranking |
 | [Google, Candidate generation overview](https://developers.google.com/machine-learning/recommendation/overview/candidate-generation) | Read | 15 min | Cosine vs dot product vs distance; same lesson as Zoya in our reading page. Only these two Google pages for now |
 
-### Weeks 2 to 4 (links added before each week is released)
+### Week 2: Learning and measuring
+
+| Resource | Type | Time | Notes |
+|---|---|---|---|
+| [Reading page: Learning and measuring](https://ss3642.github.io/How-Machines-Know-and-Find-What-You-Like/Week_2_Learning_and_Measuring/reading.html) | Ours | 1 h | Mean-centring, item-item, RMSE and precision, hidden taste features, gradient descent demo |
+| [StatQuest: Gradient Descent, Step-by-Step](https://www.youtube.com/watch?v=sDv4f4s2SB8) | Watch | 24 min | The idea behind training almost every ML model |
+| [StatQuest: Stochastic Gradient Descent](https://www.youtube.com/watch?v=vMh0zPT0tLI) | Watch | 11 min | One example at a time, as in our matrix factorisation |
+| [Google, Collaborative filtering basics](https://developers.google.com/machine-learning/recommendation/collaborative/basics) | Read | 15 min | Users and movies as points in the same space |
+| [Google, Matrix factorization](https://developers.google.com/machine-learning/recommendation/collaborative/matrix) | Read | 20 min | The model from Part 6 of the notebook; WALS is optional |
+| [Mining of Massive Datasets](http://www.mmds.org/), chapter 9 | Read | Optional | Textbook treatment of recommender systems |
+
+### Weeks 3 and 4 (links added before each week is released)
 
 | Week | Resources |
 |---|---|
-| 2 | StatQuest: Gradient Descent; Surprise library documentation; Mining of Massive Datasets, chapter 9 (optional) |
 | 3 | Jay Alammar: The Illustrated Word2vec and The Illustrated Transformer; 3Blue1Brown: transformer and attention chapters; Andrej Karpathy: makemore part 1 (optional); sentence-transformers documentation |
 | 4 | Hugging Face LLM course; Streamlit: Get started; Andrej Karpathy: Let's build GPT (optional) |
 
